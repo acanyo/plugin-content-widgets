@@ -57,16 +57,18 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.content-widget-renderer {
-  display: block;
-  min-width: 0;
-}
+@layer halo-plugins.content-widgets {
+  .content-widget-renderer {
+    display: block;
+    min-width: 0;
+  }
 
-.content-widget-renderer--inline {
-  display: inline;
-}
+  .content-widget-renderer--inline {
+    display: inline;
+  }
 
-.content-widget-renderer--passive {
-  pointer-events: none;
+  .content-widget-renderer--passive {
+    pointer-events: none;
+  }
 }
 </style>
