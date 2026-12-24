@@ -3,9 +3,13 @@
 // ========================================
 .xhhao-com-tip {
   position: relative;
-  text-decoration: underline dashed var(--xhhao-com-text-3);
+  display: inline;
   cursor: pointer;
-  text-underline-offset: 4px;
+
+  .xhhao-com-tip-trigger {
+    text-decoration: underline dashed var(--xhhao-com-text-3);
+    text-underline-offset: 4px;
+  }
 
   &:focus-visible {
     outline: 2px solid var(--xhhao-com-primary);
@@ -13,61 +17,71 @@
     border-radius: 2px;
   }
 
-  &[data-tip]:not([data-tip=""]) {
-    &::before {
-      content: attr(data-tip);
-      position: absolute;
-      bottom: 100%;
-      left: 50%;
-      transform: translateX(-50%) translateY(-8px);
-      width: max-content;
-      max-width: min(260px, calc(100vw - 2rem));
-      padding: 0.45em 0.75em;
-      border-radius: 0.4em;
-      background-color: var(--xhhao-com-text);
-      font-size: 0.85em;
-      line-height: 1.45;
-      white-space: normal;
-      overflow-wrap: break-word;
-      text-align: left;
-      color: var(--xhhao-com-bg);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.2s, visibility 0.2s;
-      z-index: 100;
-    }
+  .xhhao-com-tip-bubble {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    display: block;
+    width: max-content;
+    max-width: min(280px, calc(100vw - 2rem));
+    padding: 0.52em 0.78em;
+    border-radius: 0.55em;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #18181b;
+    color: #f4f4f5;
+    font-size: 0.84rem;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.5;
+    letter-spacing: normal;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    text-align: left;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.16s ease, visibility 0.16s ease, transform 0.16s ease;
+    z-index: 100;
 
     &::after {
       content: "";
       position: absolute;
-      bottom: 100%;
+      top: 100%;
       left: 50%;
       transform: translateX(-50%);
       border: 5px solid transparent;
-      border-top-color: var(--xhhao-com-text);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.2s, visibility 0.2s;
-      z-index: 100;
+      border-top-color: #18181b;
     }
+  }
 
-    &:hover::before,
-    &:hover::after,
-    &:focus-visible::before,
-    &:focus-visible::after,
-    &.xhhao-com-tip-open::before,
-    &.xhhao-com-tip-open::after {
-      opacity: 1;
-      visibility: visible;
+  &:hover > .xhhao-com-tip-bubble,
+  &:focus-visible > .xhhao-com-tip-bubble,
+  &.xhhao-com-tip-open > .xhhao-com-tip-bubble {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+:where(.dark, .color-scheme-dark, [data-theme="dark"], [data-color-scheme="dark"]) .xhhao-com-tip {
+  .xhhao-com-tip-bubble {
+    background-color: #27272a;
+    border-color: rgba(255, 255, 255, 0.14);
+    color: #fafafa;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+
+    &::after {
+      border-top-color: #27272a;
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xhhao-com-tip[data-tip]:not([data-tip=""])::before,
-  .xhhao-com-tip[data-tip]:not([data-tip=""])::after {
+  .xhhao-com-tip .xhhao-com-tip-bubble {
     transition: none;
   }
 }

@@ -46,6 +46,9 @@ describe('touch, keyboard and accessibility improvements', () => {
     const tip = document.querySelector<HTMLElement>('.xhhao-com-tip')!
     expect(tip.getAttribute('tabindex')).toBe('0')
     expect(tip.getAttribute('aria-expanded')).toBe('false')
+    expect(tip.hasAttribute('data-tip')).toBe(false)
+    expect(tip.hasAttribute('title')).toBe(false)
+    expect(tip.querySelector('.xhhao-com-tip-bubble[role="tooltip"]')?.textContent).toBe('详细说明')
 
     tip.click()
     await Promise.resolve()

@@ -28,11 +28,10 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <span
   class={`xhhao-com-tip${open ? " xhhao-com-tip-open" : ""}`}
-  data-tip={tip}
   role={hasTip ? "button" : undefined}
   tabindex={hasTip ? 0 : undefined}
   aria-expanded={hasTip ? open : undefined}
   onclick={toggle}
   onkeydown={handleKeydown}
   onblur={() => (open = false)}
->{@html content}</span>
+><span class="xhhao-com-tip-trigger">{@html content}</span>{#if hasTip}<span class="xhhao-com-tip-bubble" role="tooltip">{tip}</span>{/if}</span>
