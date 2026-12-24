@@ -1,31 +1,33 @@
 @use "../theme";
 
 .xhhao-com-link-card {
-  --xhhao-com-link-card-accent: var(--xhhao-com-link-card-accent-source, #1769ff);
-  --xhhao-com-link-card-bg: var(--xhhao-com-link-card-bg-source, #fff);
-  --xhhao-com-link-card-text: var(--xhhao-com-link-card-text-source, #1f2937);
+  --xhhao-com-link-card-accent: var(--xhhao-com-link-card-accent-source, #2563eb);
+  --xhhao-com-link-card-bg: var(--xhhao-com-link-card-bg-source, #ffffff);
+  --xhhao-com-link-card-text: var(--xhhao-com-link-card-text-source, #18181b);
+  --xhhao-com-link-card-muted: #71717a;
+  --xhhao-com-link-card-border-color: rgb(15 23 42 / 0.1);
+  --xhhao-com-link-card-divider: rgb(15 23 42 / 0.06);
 
   position: relative;
   isolation: isolate;
   box-sizing: border-box !important;
-  display: grid !important;
-  grid-template-columns: auto minmax(0, 1fr) auto auto !important;
-  align-items: center !important;
-  gap: 0.75em !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  gap: 1.15rem !important;
   width: 100% !important;
   max-width: min(100%, var(--xhhao-com-content-max-width, 1320px)) !important;
   min-width: 0 !important;
-  min-height: 5rem !important;
   margin: 1rem auto !important;
-  padding: 0.85em 1em !important;
+  padding: 1rem 1.15rem !important;
   overflow: hidden !important;
-  border: 1px solid var(--xhhao-com-border, #e5e7eb) !important;
-  border-inline-start-width: 1px !important;
-  border-radius: 0.5em !important;
+  border: 1px solid var(--xhhao-com-link-card-border-color) !important;
+  border-radius: 0.9rem !important;
   background: var(--xhhao-com-link-card-bg) !important;
   color: var(--xhhao-com-link-card-text) !important;
-
-  box-shadow: none !important;
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.03),
+    0 4px 16px -6px rgb(15 23 42 / 0.07) !important;
   font-family: inherit !important;
   font-size: inherit !important;
   font-style: normal !important;
@@ -36,74 +38,68 @@
   text-decoration: none !important;
   text-indent: 0 !important;
   text-shadow: none !important;
-  transition: border-color 160ms ease !important;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease !important;
 
-  &::before {
-    display: none !important;
-    content: none !important;
-  }
-
+  &::before,
   &::after {
     display: none !important;
     content: none !important;
   }
 
   &:hover {
-    border-color: color-mix(in srgb, var(--xhhao-com-link-card-accent) 68%, transparent) !important;
+    transform: translateY(-1px) !important;
+    border-color: rgb(15 23 42 / 0.18) !important;
     background: var(--xhhao-com-link-card-bg) !important;
     color: var(--xhhao-com-link-card-text) !important;
-
-  box-shadow: none !important;
+    box-shadow:
+      0 2px 6px rgb(15 23 42 / 0.05),
+      0 12px 28px -10px rgb(15 23 42 / 0.12) !important;
     text-decoration: none !important;
+
+    .xhhao-com-link-card-arrow {
+      color: var(--xhhao-com-link-card-text) !important;
+      transform: translate(1.5px, -1.5px) !important;
+    }
+
+    .xhhao-com-link-card-media img {
+      transform: scale(1.03) !important;
+    }
   }
 
   &:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--xhhao-com-link-card-accent) 38%, transparent) !important;
-    outline-offset: 3px !important;
+    outline: 2px solid color-mix(in srgb, var(--xhhao-com-primary, #3b82f6) 55%, transparent) !important;
+    outline-offset: 2px !important;
   }
 
-  .xhhao-com-link-card-icon,
-  .xhhao-com-link-card-arrow {
+  .xhhao-com-link-card-main {
     box-sizing: border-box !important;
-    display: inline-flex !important;
-    flex: 0 0 auto !important;
-    align-items: center !important;
-    justify-content: center !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 0.75rem !important;
+    min-width: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
-    color: var(--xhhao-com-link-card-accent) !important;
-    text-decoration: none !important;
   }
 
-  .xhhao-com-link-card-icon {
-    width: 2.5em !important;
-    height: 2.5em !important;
-    border: 1px solid color-mix(in srgb, var(--xhhao-com-link-card-accent) 32%, transparent) !important;
-    border-radius: 0.4em !important;
-    background: transparent !important;
-    font-size: 1.3rem !important;
-    line-height: 1 !important;
-
-    svg,
-    img {
-      display: block !important;
-      width: 1.45rem !important;
-      height: 1.45rem !important;
-      max-width: none !important;
-      max-height: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      border: 0 !important;
-      border-radius: 0 !important;
-      background: transparent !important;
-      object-fit: contain !important;
-    }
+  .xhhao-com-link-card-header {
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .xhhao-com-link-card-copy {
     box-sizing: border-box !important;
     display: grid !important;
-    gap: 0.22rem !important;
+    gap: 0.35rem !important;
     min-width: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -112,28 +108,8 @@
     text-decoration: none !important;
   }
 
-  .xhhao-com-link-card-label {
-    display: block !important;
-    overflow: hidden !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-    color: var(--xhhao-com-link-card-accent) !important;
-    font-family: inherit !important;
-    font-size: 0.75em !important;
-    font-style: normal !important;
-    font-weight: 400 !important;
-    letter-spacing: normal !important;
-    line-height: 1.2 !important;
-    text-decoration: none !important;
-    text-overflow: ellipsis !important;
-    text-transform: none !important;
-    white-space: nowrap !important;
-  }
-
   .xhhao-com-link-card-title {
-    display: block !important;
+    display: -webkit-box !important;
     overflow: hidden !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -141,14 +117,14 @@
     background: transparent !important;
     color: inherit !important;
     font-family: inherit !important;
-    font-size: 1em !important;
+    font-size: 1rem !important;
     font-style: normal !important;
     font-weight: 600 !important;
-    letter-spacing: normal !important;
-    line-height: 1.35 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.4 !important;
     text-decoration: none !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
 
   .xhhao-com-link-card-description {
@@ -158,31 +134,139 @@
     padding: 0 !important;
     border: 0 !important;
     background: transparent !important;
-    color: inherit !important;
+    color: var(--xhhao-com-link-card-muted) !important;
     font-family: inherit !important;
-    font-size: 0.875em !important;
+    font-size: 0.86rem !important;
     font-style: normal !important;
     font-weight: 400 !important;
     letter-spacing: normal !important;
-    line-height: 1.55 !important;
-    opacity: 0.72 !important;
+    line-height: 1.6 !important;
     text-decoration: none !important;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
   }
 
-  .xhhao-com-link-card-media {
+  .xhhao-com-link-card-footer {
     box-sizing: border-box !important;
-    display: block !important;
-    width: 7.5rem !important;
-    height: 4.6rem !important;
-    max-width: 7.5rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding-top: 0.65rem !important;
+    border-top: 1px solid var(--xhhao-com-link-card-divider) !important;
+  }
+
+  .xhhao-com-link-card-icon {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 1.15rem !important;
+    height: 1.15rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0.25rem !important;
+    background: transparent !important;
+    color: var(--xhhao-com-link-card-text) !important;
+    font-size: 1rem !important;
+    line-height: 1 !important;
+
+    svg,
+    img {
+      display: block !important;
+      width: 1.05rem !important;
+      height: 1.05rem !important;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0.2rem !important;
+      background: transparent !important;
+      object-fit: contain !important;
+    }
+  }
+
+  .xhhao-com-link-card-label {
+    display: inline-block !important;
+    flex: 0 1 auto !important;
     overflow: hidden !important;
     margin: 0 !important;
     padding: 0 !important;
     border: 0 !important;
-    border-radius: 0.75rem !important;
-    background: color-mix(in srgb, var(--xhhao-com-link-card-accent) 10%, transparent) !important;
+    background: transparent !important;
+    color: var(--xhhao-com-link-card-text) !important;
+    font-family: inherit !important;
+    font-size: 0.8rem !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    letter-spacing: normal !important;
+    line-height: 1.25 !important;
+    text-decoration: none !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  .xhhao-com-link-card-host {
+    display: inline-block !important;
+    flex: 0 1 auto !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: var(--xhhao-com-link-card-muted) !important;
+    font-family: inherit !important;
+    font-size: 0.8rem !important;
+    font-weight: 400 !important;
+    line-height: 1.25 !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  .xhhao-com-link-card-arrow {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--xhhao-com-link-card-muted) !important;
+    transition:
+      transform 160ms ease,
+      color 160ms ease !important;
+
+    svg {
+      display: block !important;
+      width: 0.95rem !important;
+      height: 0.95rem !important;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+    }
+  }
+
+  .xhhao-com-link-card-media {
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    display: block !important;
+    width: 13.5rem !important;
+    aspect-ratio: 16 / 10 !important;
+    max-width: 38% !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid var(--xhhao-com-link-card-divider) !important;
+    border-radius: 0.65rem !important;
+    background: var(--xhhao-com-bg-soft, #f4f4f5) !important;
 
     img {
       display: block !important;
@@ -196,50 +280,184 @@
       border-radius: 0 !important;
       background: transparent !important;
       object-fit: cover !important;
+      transition: transform 240ms ease !important;
     }
+  }
+}
+
+// 紧凑小卡（compact）
+.xhhao-com-link-card.xhhao-com-link-card-layout-compact {
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.6rem !important;
+  margin: 0.6rem auto !important;
+  padding: 0.65rem 0.95rem !important;
+  border-radius: 0.72rem !important;
+
+  .xhhao-com-link-card-title {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    font-size: 0.92rem !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    -webkit-line-clamp: 1;
+  }
+
+  .xhhao-com-link-card-host {
+    flex: 0 1 auto !important;
+    max-width: 12rem !important;
   }
 
   .xhhao-com-link-card-arrow {
-    width: 2.25rem !important;
-    height: 2.25rem !important;
-    border: 0 !important;
-    border-radius: 999px !important;
-    background: transparent !important;
-    transition:
-      transform 160ms ease,
-      background-color 160ms ease !important;
+    margin-inline-start: 0.1rem !important;
+  }
+}
 
-    svg {
-      display: block !important;
-      width: 1.1rem !important;
-      height: 1.1rem !important;
-      max-width: none !important;
-      max-height: none !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      border: 0 !important;
-      background: transparent !important;
+// Kettu 竖版封面卡片（vertical）
+.xhhao-com-link-card.xhhao-com-link-card-layout-vertical {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 0.8rem !important;
+  max-width: min(100%, 26rem) !important;
+  margin: 1rem 0 !important;
+  padding: 0.95rem 1rem !important;
+  border-radius: 0.95rem !important;
+
+  .xhhao-com-link-card-media {
+    width: 100% !important;
+    max-width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    border-radius: 0.7rem !important;
+  }
+
+  .xhhao-com-link-card-description {
+    -webkit-line-clamp: 3;
+  }
+}
+
+// Kettu 行内悬浮预览卡片（popover）
+.xhhao-com-link-popover {
+  position: relative !important;
+  display: inline-block !important;
+  vertical-align: baseline !important;
+
+  a.xhhao-com-link-popover-trigger {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.28em !important;
+    color: inherit !important;
+    font-weight: 500 !important;
+    line-height: inherit !important;
+    text-decoration: underline !important;
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 0.22em !important;
+    text-decoration-color: color-mix(in srgb, currentColor 36%, transparent) !important;
+    transition: text-decoration-color 150ms ease, color 150ms ease !important;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration-color: currentColor !important;
+    }
+
+    &:focus-visible {
+      outline: 2px solid color-mix(in srgb, var(--xhhao-com-primary, #3b82f6) 55%, transparent) !important;
+      outline-offset: 2px !important;
+      border-radius: 3px !important;
     }
   }
 
-  &:hover .xhhao-com-link-card-arrow {
-    background: transparent !important;
+  .xhhao-com-link-popover-trigger-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 1em !important;
+    height: 1em !important;
+    flex: 0 0 auto !important;
+
+    svg,
+    img {
+      display: block !important;
+      width: 1em !important;
+      height: 1em !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0.15em !important;
+      object-fit: contain !important;
+    }
+  }
+
+  .xhhao-com-link-popover-panel {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    z-index: 60 !important;
+    width: min(23.5rem, calc(100vw - 2rem)) !important;
+    padding-top: 0.5rem !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(4px) !important;
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease,
+      visibility 160ms ease !important;
+
+    .xhhao-com-link-card {
+      max-width: 100% !important;
+      margin: 0 !important;
+      box-shadow:
+        0 4px 12px rgb(15 23 42 / 0.08),
+        0 18px 42px -12px rgb(15 23 42 / 0.22) !important;
+
+      &:hover {
+        transform: none !important;
+      }
+    }
+  }
+
+  &:not(.xhhao-com-link-popover-dismissed):hover .xhhao-com-link-popover-panel,
+  &:not(.xhhao-com-link-popover-dismissed):focus-within .xhhao-com-link-popover-panel {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
   }
 }
 
 .xhhao-com-link-card-appearance-auto {
-  --xhhao-com-link-card-bg: var(--xhhao-com-link-card-bg-source, var(--xhhao-com-bg-card));
-  --xhhao-com-link-card-text: var(--xhhao-com-link-card-text-source, var(--xhhao-com-text));
+  --xhhao-com-link-card-bg: var(--xhhao-com-link-card-bg-source, var(--xhhao-com-bg-card, #ffffff));
+  --xhhao-com-link-card-text: var(--xhhao-com-link-card-text-source, var(--xhhao-com-text-1, #18181b));
+  --xhhao-com-link-card-muted: var(--xhhao-com-text-2, #71717a);
+}
+
+.xhhao-com-link-card-appearance-custom {
+  --xhhao-com-link-card-muted: color-mix(in srgb, var(--xhhao-com-link-card-text) 72%, transparent);
+  --xhhao-com-link-card-border-color: color-mix(in srgb, var(--xhhao-com-link-card-accent) 22%, transparent);
+  --xhhao-com-link-card-divider: color-mix(in srgb, var(--xhhao-com-link-card-text) 10%, transparent);
+
+  .xhhao-com-link-card-icon {
+    color: var(--xhhao-com-link-card-accent) !important;
+  }
 }
 
 @mixin xhhao-com-link-card-dark-surface {
-  --xhhao-com-link-card-accent: color-mix(
-    in srgb,
-    var(--xhhao-com-link-card-accent-source, #1769ff) 72%,
-    #fff
-  );
   --xhhao-com-link-card-bg: var(--xhhao-com-link-card-bg-source, #18181b);
   --xhhao-com-link-card-text: var(--xhhao-com-link-card-text-source, #f4f4f5);
+  --xhhao-com-link-card-muted: #a1a1aa;
+  --xhhao-com-link-card-border-color: rgb(255 255 255 / 0.1);
+  --xhhao-com-link-card-divider: rgb(255 255 255 / 0.08);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.25),
+    0 8px 24px -8px rgb(0 0 0 / 0.45) !important;
+
+  &:hover {
+    border-color: rgb(255 255 255 / 0.18) !important;
+    box-shadow:
+      0 2px 8px rgb(0 0 0 / 0.3),
+      0 14px 32px -10px rgb(0 0 0 / 0.55) !important;
+  }
 }
 
 .xhhao-com-link-card-appearance-dark {
@@ -252,28 +470,25 @@
   }
 }
 
-@media (max-width: 560px) {
-  .xhhao-com-link-card {
-    grid-template-columns: auto minmax(0, 1fr) auto !important;
-    gap: 0.75rem !important;
-    min-height: 5rem !important;
-    padding: 0.85rem !important;
-
-    .xhhao-com-link-card-icon {
-      width: 2.75rem !important;
-      height: 2.75rem !important;
-    }
-
-    .xhhao-com-link-card-description {
-      -webkit-line-clamp: 1;
-    }
+@media (max-width: 600px) {
+  .xhhao-com-link-card.xhhao-com-link-card-layout-regular {
+    flex-direction: column-reverse !important;
+    gap: 0.85rem !important;
+    padding: 0.9rem 1rem !important;
 
     .xhhao-com-link-card-media {
-      display: none !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      aspect-ratio: 16 / 9 !important;
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xhhao-com-link-card, .xhhao-com-link-card .xhhao-com-link-card-arrow { transition: none !important; }
+  .xhhao-com-link-card,
+  .xhhao-com-link-card .xhhao-com-link-card-arrow,
+  .xhhao-com-link-card .xhhao-com-link-card-media img,
+  .xhhao-com-link-popover .xhhao-com-link-popover-panel {
+    transition: none !important;
+  }
 }

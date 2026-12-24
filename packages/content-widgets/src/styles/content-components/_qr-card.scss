@@ -1,0 +1,171 @@
+// ========================================
+// QrCard 二维码 / 联系赞赏卡片
+// ========================================
+
+.xhhao-com-qr-card {
+  margin: 1rem 0;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--xhhao-com-border);
+  border-radius: 0.875rem;
+  background: var(--xhhao-com-bg-card);
+  color: var(--xhhao-com-text-1);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  .xhhao-com-qr-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .xhhao-com-qr-card-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--xhhao-com-text-1);
+  }
+
+  .xhhao-com-qr-card-desc {
+    margin: 0 !important;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--xhhao-com-text-2);
+  }
+
+  .xhhao-com-qr-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.9rem;
+
+    &.is-single {
+      grid-template-columns: minmax(0, 1fr);
+
+      .xhhao-com-qr-card-item {
+        flex-direction: row;
+        text-align: left;
+        justify-content: flex-start;
+        gap: 1.1rem;
+      }
+
+      .xhhao-com-qr-card-label-row {
+        justify-content: flex-start;
+      }
+    }
+  }
+
+  .xhhao-com-qr-card-item {
+    padding: 0.95rem;
+    border: 1px solid var(--xhhao-com-border);
+    border-radius: 0.75rem;
+    background: var(--xhhao-com-bg-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  // 二维码外框始终保持白底静区，确保暗色模式下手机也能正常识别扫码
+  .xhhao-com-qr-card-frame {
+    width: 8.75rem;
+    height: 8.75rem;
+    padding: 0.45rem;
+    border-radius: 0.65rem;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+
+    img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+      margin: 0 !important;
+      border-radius: 0.3rem;
+    }
+  }
+
+  .xhhao-com-qr-card-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    color: #94a3b8;
+    font-size: 0.72rem;
+
+    svg {
+      width: 2.2rem;
+      height: 2.2rem;
+    }
+  }
+
+  .xhhao-com-qr-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .xhhao-com-qr-card-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .xhhao-com-qr-card-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--xhhao-com-text-1);
+  }
+
+  .xhhao-com-qr-card-badge {
+    padding: 0.08rem 0.45rem;
+    border-radius: 999px;
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    background: rgba(16, 185, 129, 0.1);
+    color: #059669;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .xhhao-com-qr-card-tip {
+    margin: 0 !important;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--xhhao-com-text-3);
+  }
+
+  .xhhao-com-qr-card-empty {
+    padding: 1.25rem;
+    border: 1px dashed var(--xhhao-com-border);
+    border-radius: 0.75rem;
+    text-align: center;
+    font-size: 0.86rem;
+    color: var(--xhhao-com-text-3);
+  }
+}
+
+@media (max-width: 520px) {
+  .xhhao-com-qr-card .xhhao-com-qr-card-grid.is-single .xhhao-com-qr-card-item {
+    flex-direction: column;
+    text-align: center;
+
+    .xhhao-com-qr-card-label-row {
+      justify-content: center;
+    }
+  }
+}
+
+:where(.dark, [data-theme="dark"], [data-color-scheme="dark"]) .xhhao-com-qr-card {
+  .xhhao-com-qr-card-badge {
+    color: #34d399;
+  }
+}

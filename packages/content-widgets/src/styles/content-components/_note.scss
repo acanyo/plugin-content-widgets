@@ -1,13 +1,16 @@
 // ========================================
 // Note 便签
 // ========================================
+@use "../theme";
+
 .xhhao-com-note {
   --xhhao-com-note-bg: #fff9c4;
   --xhhao-com-note-shadow: #e6d98c;
 
+  box-sizing: border-box;
   position: relative;
   width: fit-content;
-  max-width: 320px;
+  max-width: min(320px, 100%);
   margin: 1.5em auto;
   padding: 1.2em 1.5em;
   background: linear-gradient(135deg, var(--xhhao-com-note-bg) 0%, color-mix(in srgb, var(--xhhao-com-note-bg), white 20%) 100%);
@@ -63,10 +66,35 @@
   }
 
   p { margin: 0.3em 0; }
+
+  @include theme.when-dark {
+    --xhhao-com-note-bg: #3b3520;
+    --xhhao-com-note-shadow: rgba(0, 0, 0, 0.35);
+    background: linear-gradient(135deg, var(--xhhao-com-note-bg) 0%, color-mix(in srgb, var(--xhhao-com-note-bg), black 12%) 100%);
+    color: #fef3c7;
+
+    &.xhhao-com-note-green {
+      --xhhao-com-note-bg: #1e3a2b;
+      color: #d1fae5;
+    }
+
+    &.xhhao-com-note-blue {
+      --xhhao-com-note-bg: #1e3148;
+      color: #dbeafe;
+    }
+
+    &.xhhao-com-note-pink {
+      --xhhao-com-note-bg: #452135;
+      color: #fce7f3;
+    }
+
+    &.xhhao-com-note-purple {
+      --xhhao-com-note-bg: #352145;
+      color: #f3e8ff;
+    }
+  }
 }
 
-// 暗色模式下便签适配
-:where(.dark, [data-color-scheme="dark"], [data-theme="dark"]) .xhhao-com-note {
-  --xhhao-com-note-shadow: rgba(0, 0, 0, 0.3);
-  filter: brightness(0.85) saturate(0.9);
+@media (prefers-reduced-motion: reduce) {
+  .xhhao-com-note { transition: none; }
 }

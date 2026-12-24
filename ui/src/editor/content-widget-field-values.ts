@@ -17,22 +17,37 @@ function escapeAttributeValue(value: string) {
     .replace(/>/g, '&gt;')
 }
 
+function escapeHtmlText(value: string) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+}
+
+function decodePlainTextHtml(html: string) {
+  const doc = createHtmlDocument(html)
+  return doc.body.firstElementChild?.textContent || ''
+}
+
 function normalizeAttributeValue(value: unknown) {
   if (typeof value === 'boolean') {
     return value ? 'true' : ''
   }
 
-  return String(value ?? '').trim()
+  return String(value ?? '')
 }
 
 function getAttributeValue(attrs: ContentWidgetNodeAttrs, field: ContentWidgetEditorField) {
   const value = attrs.attributes?.[field.name]
 
   if (field.type === 'checkbox') {
+    if (value === undefined) {
+      return Boolean(field.defaultChecked)
+    }
     return value === '' || value === 'true'
   }
 
-  if (value) {
+  if (value !== undefined && value !== '') {
     return value
   }
 
@@ -71,6 +86,8 @@ function getChildrenValue(
   const children = Array.from(parent?.children || []).filter(
     (child) => child.tagName.toLowerCase() === field.childTagName?.toLowerCase(),
   )
+  const contentItemField = field.itemFields?.find((itemField) => itemField.source === 'content')
+  const usePlainTextContent = Boolean(contentItemField?.plainText)
 
   return children.map((child) => {
     const attributes: Record<string, string> = {}
@@ -94,7 +111,7 @@ function getChildrenValue(
 
     return {
       attributes,
-      content: child.innerHTML,
+      content: usePlainTextContent ? child.textContent || '' : child.innerHTML,
     }
   })
 }
@@ -104,7 +121,7 @@ export function getContentWidgetFieldValue(
   field: ContentWidgetEditorField,
 ): ContentWidgetEditorFieldValue {
   if (field.source === 'innerHTML') {
-    return attrs.innerHTML || ''
+    return field.plainText ? decodePlainTextHtml(attrs.innerHTML || '') : attrs.innerHTML || ''
   }
 
   if (field.source === 'children') {
@@ -147,9 +164,10 @@ export function setContentWidgetFieldValue(
   value: ContentWidgetEditorFieldValue,
 ): ContentWidgetNodeAttrs {
   if (field.source === 'innerHTML') {
+    const raw = String(value ?? '')
     return {
       ...attrs,
-      innerHTML: String(value ?? ''),
+      innerHTML: field.plainText ? escapeHtmlText(raw) : raw,
     }
   }
 
@@ -178,9 +196,34 @@ export function setContentWidgetFieldValue(
   }
 
   const nextAttributes = { ...attrs.attributes }
+  let nextInnerHTML = attrs.innerHTML
+
+  if (
+    attrs.tagName === 'xhhao-com-compare' &&
+    ['left', 'right'].includes(field.name) &&
+    attrs.innerHTML
+  ) {
+    const siblingName = field.name === 'left' ? 'right' : 'left'
+    if (nextAttributes[siblingName] === undefined) {
+      const siblingValue = getDerivedAttributeValue(attrs, {
+        ...field,
+        name: siblingName,
+      })
+      if (siblingValue) {
+        nextAttributes[siblingName] = siblingValue
+      }
+    }
+    nextInnerHTML = ''
+  }
 
   if (field.type === 'checkbox') {
-    if (value) {
+    if (field.defaultChecked) {
+      if (value) {
+        delete nextAttributes[field.name]
+      } else {
+        nextAttributes[field.name] = 'false'
+      }
+    } else if (value) {
       nextAttributes[field.name] = ''
     } else {
       delete nextAttributes[field.name]
@@ -188,7 +231,7 @@ export function setContentWidgetFieldValue(
   } else {
     const normalizedValue = normalizeAttributeValue(value)
 
-    if (normalizedValue) {
+    if (normalizedValue !== '') {
       nextAttributes[field.name] = normalizedValue
     } else {
       delete nextAttributes[field.name]
@@ -198,6 +241,7 @@ export function setContentWidgetFieldValue(
   return {
     ...attrs,
     attributes: nextAttributes,
+    innerHTML: nextInnerHTML,
   }
 }
 
@@ -208,6 +252,9 @@ function serializeContentWidgetChildren(
   if (!field.childTagName) {
     return ''
   }
+
+  const contentItemField = field.itemFields?.find((itemField) => itemField.source === 'content')
+  const usePlainTextContent = Boolean(contentItemField?.plainText)
 
   const childrenHtml = items
     .map((item) => {
@@ -222,8 +269,11 @@ function serializeContentWidgetChildren(
         })
         .join(' ')
       const openTag = attributes ? `<${field.childTagName} ${attributes}>` : `<${field.childTagName}>`
+      const serializedContent = usePlainTextContent
+        ? escapeHtmlText(item.content || '')
+        : item.content || ''
 
-      return `${openTag}${item.content || ''}</${field.childTagName}>`
+      return `${openTag}${serializedContent}</${field.childTagName}>`
     })
     .join('')
 

@@ -3,7 +3,7 @@
 // ========================================
 .xhhao-com-chat {
   --xhhao-com-chat-avatar-size: 2.35em;
-  --xhhao-com-chat-bubble-width: min(30em, calc(100vw - 7rem));
+  --xhhao-com-chat-bubble-width: min(30em, 100%);
 
   display: grid;
   gap: 1.05em;
@@ -73,6 +73,9 @@
       display: block;
       width: 100%;
       height: 100%;
+      margin: 0 !important;
+      padding: 0;
+      border: 0;
       object-fit: cover;
     }
   }
@@ -159,7 +162,7 @@
 @media (max-width: 560px) {
   .xhhao-com-chat {
     --xhhao-com-chat-avatar-size: 2.15em;
-    --xhhao-com-chat-bubble-width: min(25em, calc(100vw - 6rem));
+    --xhhao-com-chat-bubble-width: min(25em, 100%);
     max-width: 100%;
     margin-inline: 0;
 

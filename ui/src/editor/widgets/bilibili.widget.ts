@@ -1,4 +1,5 @@
 import { attrField, defineWidget } from './kit'
+import { halfField } from './appearance'
 
 export default defineWidget({
   id: 'bilibili',
@@ -10,12 +11,13 @@ export default defineWidget({
   attributes: { bvid: '', title: '视频标题' },
   keywords: ['bilibili', 'bvid', 'video', 'b站'],
   fields: [
-    attrField('bvid', 'BV 号', 'text', 'BV1xx411c7mD'),
-    attrField('aid', 'AV 号', 'text', '与 BV 号二选一'),
+    attrField('bvid', 'BV 号或视频链接', 'text', 'BV1xx411c7mD 或 https://www.bilibili.com/video/...'),
+    halfField(attrField('aid', 'AV 号', 'text', '与 BV 号二选一')),
+    halfField(attrField('page', '分 P', 'text', '1')),
     attrField('title', '标题', 'text', '视频标题'),
-    attrField('page', '分 P', 'text', '1'),
-    attrField('autoplay', '自动播放', 'checkbox'),
-    attrField('width', '宽度', 'text', '100%'),
-    attrField('height', '高度', 'text', '默认 16:9'),
+    halfField(attrField('autoplay', '自动播放', 'checkbox')),
+    halfField(attrField('danmaku', '开启弹幕', 'checkbox')),
+    halfField(attrField('width', '宽度', 'text', '100%')),
+    halfField(attrField('height', '高度', 'text', '默认 16:9')),
   ],
 })

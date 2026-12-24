@@ -1,0 +1,201 @@
+// ========================================
+// AudioCard 轻量音频 / 播客播放卡片
+// ========================================
+
+.xhhao-com-audio-card {
+  margin: 1rem 0;
+  padding: 0.9rem 1.05rem;
+  border: 1px solid var(--xhhao-com-border);
+  border-radius: 0.875rem;
+  background: var(--xhhao-com-bg-card);
+  color: var(--xhhao-com-text-1);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+
+  .xhhao-com-audio-card-cover {
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--xhhao-com-border);
+    background: var(--xhhao-com-bg-2);
+    color: var(--xhhao-com-text-3);
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover;
+      margin: 0 !important;
+    }
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+  .xhhao-com-audio-card-main {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .xhhao-com-audio-card-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .xhhao-com-audio-card-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--xhhao-com-text-1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .xhhao-com-audio-card-artist {
+    font-size: 0.8rem;
+    color: var(--xhhao-com-text-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .xhhao-com-audio-card-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .xhhao-com-audio-card-play {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    border: none;
+    background: #18181b;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+
+    svg {
+      width: 0.95rem;
+      height: 0.95rem;
+    }
+
+    &:hover:not(:disabled) {
+      transform: scale(1.04);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  .xhhao-com-audio-card-progress-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .xhhao-com-audio-card-slider {
+    width: 100%;
+    height: 0.35rem;
+    margin: 0;
+    border-radius: 999px;
+    appearance: none;
+    background: linear-gradient(
+      to right,
+      var(--xhhao-com-text-1) 0%,
+      var(--xhhao-com-text-1) var(--xhhao-com-audio-pct, 0%),
+      var(--xhhao-com-border) var(--xhhao-com-audio-pct, 0%),
+      var(--xhhao-com-border) 100%
+    );
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 0.78rem;
+      height: 0.78rem;
+      border-radius: 999px;
+      background: var(--xhhao-com-text-1);
+      border: 2px solid var(--xhhao-com-bg-card);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+  }
+
+  .xhhao-com-audio-card-times {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--xhhao-com-text-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .xhhao-com-audio-card-tool {
+    height: 1.75rem;
+    min-width: 1.9rem;
+    padding: 0 0.42rem;
+    border: 1px solid var(--xhhao-com-border);
+    border-radius: 0.45rem;
+    background: var(--xhhao-com-bg-2);
+    color: var(--xhhao-com-text-2);
+    font-size: 0.74rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    svg {
+      width: 0.95rem;
+      height: 0.95rem;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: var(--xhhao-com-text-3);
+      color: var(--xhhao-com-text-1);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  .xhhao-com-audio-card-hint {
+    font-size: 0.76rem;
+    color: var(--xhhao-com-text-3);
+  }
+}
+
+:where(.dark, [data-theme="dark"], [data-color-scheme="dark"]) .xhhao-com-audio-card {
+  .xhhao-com-audio-card-play {
+    background: #f4f4f5;
+    color: #18181b;
+  }
+}

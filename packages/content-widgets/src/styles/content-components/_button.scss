@@ -1,24 +1,21 @@
-.xhhao-com-button {
+a.xhhao-com-button.xhhao-com-button,
+span.xhhao-com-button.xhhao-com-button {
   display: inline-flex;
   align-items: center;
   gap: 0.45em;
+  box-sizing: border-box;
   max-width: 100%;
   padding: 0.52em 0.82em;
+  border: 0;
   border-radius: 0.48em;
   background: var(--xhhao-com-primary);
   color: #fff;
   font-size: 0.92em;
   font-weight: 750;
   line-height: 1.35;
-  text-decoration: none;
+  text-decoration: none !important;
   box-shadow: 0 0.4em 1em color-mix(in srgb, var(--xhhao-com-primary) 18%, transparent);
   transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-
-  &:hover {
-    color: #fff;
-    transform: translateY(-1px);
-    box-shadow: 0 0.65em 1.35em color-mix(in srgb, var(--xhhao-com-primary) 25%, transparent);
-  }
 
   &.xhhao-com-button-type-secondary {
     background: var(--xhhao-com-bg-card);
@@ -44,6 +41,7 @@
       display: block;
       width: 1em;
       height: 1em;
+      margin: 0 !important;
       object-fit: contain;
     }
   }
@@ -52,5 +50,26 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+}
+
+a.xhhao-com-button.xhhao-com-button:hover {
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 0.65em 1.35em color-mix(in srgb, var(--xhhao-com-primary) 25%, transparent);
+
+  &.xhhao-com-button-type-secondary {
+    color: var(--xhhao-com-text);
+  }
+
+  &.xhhao-com-button-type-ghost {
+    color: var(--xhhao-com-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.xhhao-com-button.xhhao-com-button,
+  span.xhhao-com-button.xhhao-com-button {
+    transition: none;
   }
 }

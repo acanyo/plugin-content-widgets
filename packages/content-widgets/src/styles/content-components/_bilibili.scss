@@ -1,13 +1,15 @@
 // ========================================
 // 哔哩哔哩视频
 // ========================================
+@use "../theme";
+
 .xhhao-com-bilibili {
   --xhhao-com-bilibili-radius: var(--xhhao-com-radius, 8px);
   --xhhao-com-bilibili-border: var(--xhhao-com-border, #e5e7eb);
-  --xhhao-com-bilibili-bg: var(--xhhao-com-bg, #fff);
+  --xhhao-com-bilibili-bg: var(--xhhao-com-bg-card, #fff);
   --xhhao-com-bilibili-header-bg: var(--xhhao-com-bg-2, #f9fafb);
   --xhhao-com-bilibili-text: var(--xhhao-com-text, #374151);
-  --xhhao-com-bilibili-text-2: var(--xhhao-com-text-2, #9ca3af);
+  --xhhao-com-bilibili-text-2: var(--xhhao-com-text-2, #6b7280);
   --xhhao-com-bilibili-brand: #fb7299;
 
   border: 1px solid var(--xhhao-com-bilibili-border);
@@ -33,6 +35,7 @@
 
   .xhhao-com-bilibili__title {
     flex: 1;
+    min-width: 0;
     font-size: 0.875em;
     font-weight: 500;
     color: var(--xhhao-com-bilibili-text);
@@ -41,10 +44,11 @@
     white-space: nowrap;
   }
 
-  .xhhao-com-bilibili__link {
-    display: flex;
+  a.xhhao-com-bilibili__link {
+    display: inline-flex;
     align-items: center;
     color: var(--xhhao-com-bilibili-text-2);
+    text-decoration: none;
     transition: color 0.2s;
 
     &:hover {
@@ -52,6 +56,7 @@
     }
 
     svg {
+      display: block;
       width: 1.1em;
       height: 1.1em;
     }
@@ -59,6 +64,7 @@
 
   .xhhao-com-bilibili__body {
     width: 100%;
+    max-width: 100%;
     aspect-ratio: 16 / 9;
     background: #000;
 
@@ -76,10 +82,8 @@
     color: var(--xhhao-com-bilibili-text-2);
     text-align: center;
   }
-}
 
-// Dark mode
-.dark .xhhao-com-bilibili,
-[data-color-scheme="dark"] .xhhao-com-bilibili {
-  --xhhao-com-bilibili-header-bg: rgba(255, 255, 255, 0.05);
+  @include theme.when-dark {
+    --xhhao-com-bilibili-header-bg: rgba(255, 255, 255, 0.05);
+  }
 }

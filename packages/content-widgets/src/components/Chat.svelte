@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { safeImage } from "./contentWidgetRenderUtils";
+
   export interface ChatItem {
     name: string;
     content: string;
@@ -9,14 +11,21 @@
   }
 
   let { items = [] }: { items?: ChatItem[] } = $props();
+  let failedAvatars = $state<Record<string, boolean>>({});
 
   function initial(name: string) {
     return name.trim().charAt(0).toUpperCase() || "?";
   }
+
+  function markAvatarFailed(key: string) {
+    failedAvatars = { ...failedAvatars, [key]: true };
+  }
 </script>
 
 <div class="xhhao-com-chat">
-  {#each items as item}
+  {#each items as item, index}
+    {@const avatarSrc = safeImage(item.avatar)}
+    {@const avatarKey = `${index}:${avatarSrc}`}
     <div
       class={`xhhao-com-chat-row${item.self ? " xhhao-com-chat-row-self" : ""}${item.system ? " xhhao-com-chat-row-system" : ""}`}
     >
@@ -27,8 +36,14 @@
         </div>
       {:else}
         <div class="xhhao-com-chat-avatar" aria-hidden="true">
-          {#if item.avatar}
-            <img src={item.avatar} alt="" loading="lazy" referrerpolicy="no-referrer" />
+          {#if avatarSrc && !failedAvatars[avatarKey]}
+            <img
+              src={avatarSrc}
+              alt=""
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror={() => markAvatarFailed(avatarKey)}
+            />
           {:else}
             <span>{initial(item.name)}</span>
           {/if}

@@ -34,6 +34,28 @@ export default defineConfig({
         entryFileNames: "content-widgets-loader.js",
         chunkFileNames: "chunks/[name]-[hash].js",
         assetFileNames: "chunks/[name]-[hash][extname]",
+        manualChunks(id) {
+          const normalized = id.replace(/\\/g, "/");
+          if (
+            normalized.includes("/node_modules/dompurify/") ||
+            normalized.endsWith("/src/components/sanitizeContentWidgetHtml.ts")
+          ) {
+            return "sanitizer";
+          }
+          if (normalized.includes("/node_modules/marked/")) {
+            return "markdown";
+          }
+          if (
+            normalized.includes("/node_modules/svelte/") ||
+            normalized.includes("/src/mount/") ||
+            normalized.endsWith("/src/components/contentWidgetRenderUtils.ts") ||
+            normalized.endsWith("/src/components/svgSanitizerBridge.ts") ||
+            normalized.endsWith("/src/styles/base.scss")
+          ) {
+            return "runtime";
+          }
+          return undefined;
+        },
       },
     },
   },

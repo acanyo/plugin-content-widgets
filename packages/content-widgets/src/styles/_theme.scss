@@ -4,8 +4,8 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not(.dark):not(.color-scheme-dark):not([data-theme]):not([data-color-scheme])
-      body:not(.dark):not(.color-scheme-dark):not([data-theme]):not([data-color-scheme])
+    :root:not(.dark):not(.color-scheme-dark):not(.light):not(.color-scheme-light):not([data-theme]):not([data-color-scheme])
+      body:not(.dark):not(.color-scheme-dark):not(.light):not(.color-scheme-light):not([data-theme]):not([data-color-scheme])
       & {
       @content;
     }

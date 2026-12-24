@@ -21,6 +21,8 @@ export default defineWidget({
     target: '_blank',
     shape: 'square',
     preset: 'blue-solid',
+    'gradient-start': '#2563eb',
+    'gradient-end': '#2563eb',
     'text-color': '#ffffff',
     'icon-name': 'external-link',
     'icon-position': 'after',

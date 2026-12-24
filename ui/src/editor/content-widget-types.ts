@@ -59,6 +59,7 @@ export interface ContentWidgetEditorListItemField {
   placeholder?: string
   options?: ContentWidgetEditorFieldOption[]
   accepts?: string[]
+  plainText?: boolean
 }
 
 export interface ContentWidgetEditorListItemValue {
@@ -76,6 +77,8 @@ export interface ContentWidgetEditorField {
   placeholder?: string
   options?: ContentWidgetEditorFieldOption[]
   accepts?: string[]
+  plainText?: boolean
+  defaultChecked?: boolean
   layout?: 'full' | 'half'
   metadata?: ContentWidgetEditorMetadataConfig
   metadataRole?: ContentWidgetEditorMetadataRole

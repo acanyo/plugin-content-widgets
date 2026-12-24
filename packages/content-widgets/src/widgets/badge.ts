@@ -8,5 +8,10 @@ import { parseProps } from "../mount/parseProps";
 export const tag = "xhhao-com-badge";
 
 export function mount(element: HTMLElement) {
-  mountComponent(element, Badge, { ...parseProps(element), content: innerHtml(element) }, true);
+  return mountComponent(
+    element,
+    Badge,
+    { ...parseProps(element, { booleans: ["outline"] }), content: innerHtml(element) },
+    true,
+  );
 }

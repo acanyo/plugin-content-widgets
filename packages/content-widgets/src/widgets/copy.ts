@@ -9,8 +9,15 @@ export const tag = "xhhao-com-copy";
 
 export function mount(element: HTMLElement) {
   const props = parseProps(element);
-  mountComponent(element, Copy, {
-    code: props.code ? asString(props.code) : textContent(element),
-    prompt: typeof props.prompt === "boolean" ? props.prompt : asString(props.prompt, "$"),
+  const rawPrompt = element.getAttribute("prompt");
+  const prompt =
+    rawPrompt === null
+      ? "$"
+      : rawPrompt.trim().toLowerCase() === "false"
+        ? ""
+        : rawPrompt;
+  return mountComponent(element, Copy, {
+    code: props.code !== undefined ? asString(props.code, "") : textContent(element),
+    prompt,
   });
 }

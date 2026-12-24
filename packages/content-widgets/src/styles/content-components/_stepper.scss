@@ -1,22 +1,23 @@
 // ========================================
 // Stepper 步骤
 // ========================================
-.xhhao-com-stepper {
+ol.xhhao-com-stepper {
   margin: 1.5em 0;
   padding: 0;
   list-style: none;
   counter-reset: stepper;
 
-  .xhhao-com-stepper-item {
+  li.xhhao-com-stepper-item {
     display: flex;
     gap: 1em;
     position: relative;
-    padding-bottom: 1.5em;
+    margin: 0;
+    padding: 0 0 1.5em;
 
     &:not(:last-child)::before {
       content: "";
       position: absolute;
-      left: 1em;
+      left: 0.9em;
       top: 2.2em;
       bottom: 0;
       width: 2px;
@@ -42,6 +43,7 @@
 
   .xhhao-com-stepper-content {
     flex-grow: 1;
+    min-width: 0;
     padding-top: 0.2em;
   }
 

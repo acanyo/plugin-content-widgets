@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import {
   createDefaultListItem,
   getContentWidgetFieldValue,
@@ -30,6 +30,11 @@ const emit = defineEmits<{
 }>()
 
 const attachmentSelectorVisible = ref(false)
+const supportsAttachment = computed(
+  () =>
+    props.field.type === 'attachment' ||
+    (props.field.itemFields || []).some((itemField) => itemField.type === 'attachment'),
+)
 const activeAttachmentField = ref<
   ContentWidgetEditorField | ContentWidgetEditorListItemField | null
 >(null)
@@ -95,7 +100,12 @@ async function fetchMetadata(force = false) {
   if (!props.field.metadata || (!force && !metadataAutoEnabled())) return
 
   const href = primitiveTextValue().trim()
-  if (!href || href === '#') return
+  if (!href || href === '#') {
+    if (force) {
+      metadataMessage.value = '请先输入有效的网站链接。'
+    }
+    return
+  }
 
   if (metadataLoading.value && metadataActiveHref === href) return
 
@@ -175,6 +185,11 @@ function onAttachmentSelect(attachments: AttachmentLike[]) {
     url = attachmentValue.status?.permalink || attachmentValue.url || ''
   }
 
+  if (!url) {
+    attachmentSelectorVisible.value = false
+    return
+  }
+
   if (activeAttachmentItemIndex.value !== null && activeAttachmentField.value) {
     const items = cloneItems()
     const item = items[activeAttachmentItemIndex.value]
@@ -208,7 +223,8 @@ function itemFieldValue(
   }
 
   if (field.type === 'checkbox') {
-    return Object.prototype.hasOwnProperty.call(item.attributes, field.name)
+    const raw = item.attributes[field.name]
+    return raw === '' || raw === 'true'
   }
 
   return item.attributes[field.name] || ''
@@ -564,6 +580,7 @@ function moveItem(index: number, offset: number) {
     </component>
 
     <AttachmentSelectorModal
+      v-if="supportsAttachment"
       v-model:visible="attachmentSelectorVisible"
       :accepts="activeAttachmentField?.accepts"
       :min="1"

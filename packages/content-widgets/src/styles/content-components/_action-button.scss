@@ -1,3 +1,5 @@
+@use "../theme";
+
 a.xhhao-com-action-button.xhhao-com-action-button {
   display: inline-flex !important;
   align-items: center;
@@ -53,6 +55,7 @@ a.xhhao-com-action-button.xhhao-com-action-button {
       display: block;
       width: 1em;
       height: 1em;
+      margin: 0 !important;
       object-fit: contain;
     }
   }
@@ -71,6 +74,25 @@ a.xhhao-com-action-button.xhhao-com-action-button {
 a.xhhao-com-action-button:focus-visible {
   outline: 2px solid var(--xhhao-com-action-start, #2563eb);
   outline-offset: 3px;
+}
+
+@mixin xhhao-com-action-button-dark-surface {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 4px 14px rgb(0 0 0 / 0.28);
+  filter: brightness(0.92) saturate(0.95);
+
+  &:hover {
+    filter: brightness(1.02) saturate(1);
+  }
+}
+
+a.xhhao-com-action-button.xhhao-com-action-button-appearance-dark {
+  @include xhhao-com-action-button-dark-surface;
+}
+
+a.xhhao-com-action-button.xhhao-com-action-button-appearance-auto {
+  @include theme.when-dark {
+    @include xhhao-com-action-button-dark-surface;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

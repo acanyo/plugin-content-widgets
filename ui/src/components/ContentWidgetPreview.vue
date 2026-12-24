@@ -30,9 +30,11 @@ let unregisterOutsideInteraction: (() => void) | undefined
 
 watch(
   () => props.selected,
-  (selected) => {
+  (selected, prevSelected) => {
     if (selected) {
       editorOpen.value = true
+    } else if (prevSelected) {
+      editorOpen.value = false
     }
   },
   { immediate: true },
@@ -50,12 +52,36 @@ function setExternalOverlayOpen(visible: boolean) {
   externalOverlayOpen.value = visible
 }
 
+function isTextEditableTarget(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) {
+    return false
+  }
+  if (target instanceof HTMLTextAreaElement || target.isContentEditable) {
+    return true
+  }
+  if (target instanceof HTMLInputElement) {
+    return !['checkbox', 'radio', 'button', 'submit', 'reset', 'color'].includes(target.type)
+  }
+  return false
+}
+
 function handleEditorKeydown(event: KeyboardEvent) {
-  event.stopPropagation()
   if (event.key === 'Escape') {
+    event.stopPropagation()
     event.preventDefault()
     closeEditor()
+    return
   }
+
+  const isUndoRedo =
+    (event.metaKey || event.ctrlKey) &&
+    (event.key.toLowerCase() === 'z' || (!event.metaKey && event.key.toLowerCase() === 'y'))
+
+  if (isUndoRedo && !isTextEditableTarget(event.target)) {
+    return
+  }
+
+  event.stopPropagation()
 }
 
 function syncOutsideInteraction() {
@@ -146,7 +172,18 @@ function updateWidget(nextWidget: ContentWidgetNodeAttrs) {
       >
         <span class="content-widget-node__editor-head">
           <strong>{{ title }}</strong>
-          <span class="content-widget-node__kind">{{ isInline ? '行内组件' : '块级组件' }}</span>
+          <span class="content-widget-node__head-actions">
+            <span class="content-widget-node__kind">{{ isInline ? '行内组件' : '块级组件' }}</span>
+            <button
+              type="button"
+              class="content-widget-node__close"
+              aria-label="收起配置面板"
+              title="收起配置面板"
+              @click="closeEditor"
+            >
+              ×
+            </button>
+          </span>
         </span>
 
         <template v-if="hasEditableFields">
@@ -260,12 +297,39 @@ function updateWidget(nextWidget: ContentWidgetNodeAttrs) {
     line-height: 1.4;
   }
 
+  .content-widget-node__head-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+
   .content-widget-node__kind {
     flex: 0 0 auto;
     color: var(--cw-editor-muted);
     font-weight: 400;
     font-size: 12px;
     line-height: 1.4;
+  }
+
+  .content-widget-node__close {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: var(--ui-radius-md);
+    background: transparent;
+    color: var(--cw-editor-muted);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .content-widget-node__close:hover {
+    background: var(--cw-editor-hover);
+    color: var(--cw-editor-text);
   }
 
   .content-widget-node__editor-empty {

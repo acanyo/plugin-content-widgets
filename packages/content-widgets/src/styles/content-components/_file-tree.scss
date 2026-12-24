@@ -1,0 +1,223 @@
+// ========================================
+// FileTree 项目目录树组件
+// ========================================
+
+.xhhao-com-file-tree {
+  margin: 1rem 0;
+  border: 1px solid var(--xhhao-com-border);
+  border-radius: 0.75rem;
+  background: var(--xhhao-com-bg-card);
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  color: var(--xhhao-com-text-1);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  .xhhao-com-file-tree-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--xhhao-com-border);
+    background: var(--xhhao-com-bg-2);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--xhhao-com-text-2);
+  }
+
+  .xhhao-com-file-tree-header-icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: var(--xhhao-com-text-3);
+  }
+
+  .xhhao-com-file-tree-list {
+    margin: 0 !important;
+    padding: 0.5rem 0 !important;
+    list-style: none !important;
+  }
+
+  .xhhao-com-file-tree-row {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+
+    &::before,
+    &::marker {
+      content: none !important;
+    }
+
+    &.xhhao-com-file-tree-row-added {
+      background: rgba(16, 185, 129, 0.1);
+      .xhhao-com-file-tree-name {
+        color: #059669;
+        font-weight: 600;
+      }
+    }
+
+    &.xhhao-com-file-tree-row-modified {
+      background: rgba(245, 158, 11, 0.1);
+      .xhhao-com-file-tree-name {
+        color: #d97706;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .xhhao-com-file-tree-entry {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    width: 100%;
+    padding: 0.32rem 1rem 0.32rem calc(0.85rem + var(--xhhao-com-ft-depth, 0) * 1.25rem);
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    text-align: left;
+    box-sizing: border-box;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: rgba(148, 163, 184, 0.09);
+    }
+  }
+
+  .xhhao-com-file-tree-folder {
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--xhhao-com-primary);
+      outline-offset: -2px;
+    }
+  }
+
+  .xhhao-com-file-tree-chevron,
+  .xhhao-com-file-tree-chevron-spacer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 0.875rem;
+    height: 0.875rem;
+    flex-shrink: 0;
+    color: var(--xhhao-com-text-3);
+  }
+
+  .xhhao-com-file-tree-chevron {
+    transition: transform 0.15s ease;
+
+    svg {
+      width: 0.8rem;
+      height: 0.8rem;
+    }
+
+    &.is-open {
+      transform: rotate(90deg);
+    }
+  }
+
+  .xhhao-com-file-tree-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: var(--xhhao-com-text-3);
+
+    svg {
+      width: 0.95rem;
+      height: 0.95rem;
+    }
+
+    &.xhhao-com-file-tree-icon-folder {
+      color: #d97706;
+    }
+    &.xhhao-com-file-tree-icon-ts {
+      color: #2563eb;
+    }
+    &.xhhao-com-file-tree-icon-js {
+      color: #ca8a04;
+    }
+    &.xhhao-com-file-tree-icon-ui {
+      color: #10b981;
+    }
+    &.xhhao-com-file-tree-icon-code {
+      color: #ea580c;
+    }
+    &.xhhao-com-file-tree-icon-config {
+      color: #7c3aed;
+    }
+    &.xhhao-com-file-tree-icon-style {
+      color: #db2777;
+    }
+    &.xhhao-com-file-tree-icon-doc {
+      color: #0284c7;
+    }
+    &.xhhao-com-file-tree-icon-img {
+      color: #0d9488;
+    }
+  }
+
+  .xhhao-com-file-tree-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .xhhao-com-file-tree-comment {
+    margin-left: auto;
+    padding-left: 1rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.78rem;
+    color: var(--xhhao-com-text-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .xhhao-com-file-tree-empty {
+    padding: 1.25rem 1rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.875rem;
+    color: var(--xhhao-com-text-3);
+    text-align: center;
+  }
+
+  &.xhhao-com-file-tree-compact {
+    .xhhao-com-file-tree-entry {
+      padding-top: 0.2rem;
+      padding-bottom: 0.2rem;
+      font-size: 0.8rem;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .xhhao-com-file-tree {
+    .xhhao-com-file-tree-entry {
+      flex-wrap: wrap;
+    }
+    .xhhao-com-file-tree-comment {
+      margin-left: 1.4rem;
+      padding-left: 0;
+      width: 100%;
+      white-space: normal;
+    }
+  }
+}
+
+:where(.dark, [data-theme="dark"], [data-color-scheme="dark"]) .xhhao-com-file-tree {
+  .xhhao-com-file-tree-row.xhhao-com-file-tree-row-added .xhhao-com-file-tree-name {
+    color: #34d399;
+  }
+  .xhhao-com-file-tree-row.xhhao-com-file-tree-row-modified .xhhao-com-file-tree-name {
+    color: #fbbf24;
+  }
+  .xhhao-com-file-tree-icon-folder {
+    color: #f59e0b;
+  }
+}

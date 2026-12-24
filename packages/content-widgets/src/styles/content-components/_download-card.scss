@@ -1,0 +1,240 @@
+// ========================================
+// DownloadCard 资源下载 / 网盘卡片
+// ========================================
+
+.xhhao-com-download-card {
+  margin: 1rem 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--xhhao-com-border);
+  border-radius: 0.875rem;
+  background: var(--xhhao-com-bg-card);
+  color: var(--xhhao-com-text-1);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+
+  .xhhao-com-download-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .xhhao-com-download-card-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--xhhao-com-border);
+    background: var(--xhhao-com-bg-2);
+    color: var(--xhhao-com-text-1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    svg {
+      width: 1.2rem;
+      height: 1.2rem;
+    }
+  }
+
+  .xhhao-com-download-card-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .xhhao-com-download-card-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .xhhao-com-download-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--xhhao-com-text-1);
+    line-height: 1.4;
+  }
+
+  .xhhao-com-download-card-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--xhhao-com-border);
+    background: var(--xhhao-com-bg-2);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--xhhao-com-text-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .xhhao-com-download-card-pill-version {
+    border-color: rgba(59, 130, 246, 0.25);
+    background: rgba(59, 130, 246, 0.08);
+    color: #2563eb;
+  }
+
+  .xhhao-com-download-card-meta {
+    font-size: 0.78rem;
+    color: var(--xhhao-com-text-3);
+  }
+
+  .xhhao-com-download-card-desc {
+    margin: 0.35rem 0 0 !important;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--xhhao-com-text-2);
+  }
+
+  .xhhao-com-download-card-extras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .xhhao-com-download-card-code-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.5rem 0.35rem 0.7rem;
+    border: 1px solid var(--xhhao-com-border);
+    border-radius: 0.55rem;
+    background: var(--xhhao-com-bg-2);
+    font-size: 0.8rem;
+    max-width: 100%;
+  }
+
+  .xhhao-com-download-card-sha {
+    .xhhao-com-download-card-code {
+      max-width: 14rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .xhhao-com-download-card-extra-label {
+    color: var(--xhhao-com-text-3);
+    flex-shrink: 0;
+  }
+
+  .xhhao-com-download-card-code {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--xhhao-com-text-1);
+  }
+
+  .xhhao-com-download-card-copy {
+    padding: 0.18rem 0.52rem;
+    border: 1px solid var(--xhhao-com-border);
+    border-radius: 0.4rem;
+    background: var(--xhhao-com-bg-card);
+    color: var(--xhhao-com-text-2);
+    font-size: 0.75rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      border-color: var(--xhhao-com-text-3);
+      color: var(--xhhao-com-text-1);
+    }
+  }
+
+  .xhhao-com-download-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--xhhao-com-border);
+  }
+
+  .xhhao-com-download-card-action-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .xhhao-com-download-card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.46rem 0.9rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--xhhao-com-border);
+    background: var(--xhhao-com-bg-2);
+    color: var(--xhhao-com-text-1) !important;
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+
+    svg {
+      width: 0.85rem;
+      height: 0.85rem;
+      opacity: 0.75;
+    }
+
+    &:hover:not(.is-disabled) {
+      border-color: var(--xhhao-com-text-3);
+      transform: translateY(-1px);
+    }
+
+    &.is-primary {
+      border-color: #18181b;
+      background: #18181b;
+      color: #ffffff !important;
+
+      &:hover {
+        background: #27272a;
+        border-color: #27272a;
+      }
+    }
+
+    &.is-disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  .xhhao-com-download-card-item-code {
+    padding: 0.42rem 0.6rem;
+    border: 1px dashed var(--xhhao-com-border);
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--xhhao-com-text-2);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.76rem;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--xhhao-com-text-3);
+      color: var(--xhhao-com-text-1);
+    }
+  }
+}
+
+:where(.dark, [data-theme="dark"], [data-color-scheme="dark"]) .xhhao-com-download-card {
+  .xhhao-com-download-card-pill-version {
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.16);
+  }
+
+  .xhhao-com-download-card-btn.is-primary {
+    border-color: #f4f4f5;
+    background: #f4f4f5;
+    color: #18181b !important;
+
+    &:hover {
+      background: #e4e4e7;
+    }
+  }
+}

@@ -1,13 +1,12 @@
 import type { WidgetModule } from "../widgets/types";
 
-// 标签 -> 组件 chunk 的动态导入映射，键的顺序与 widgets/index.ts 保持一致，
-// 嵌套挂载时按此顺序优先挂载内部组件。
+// 标签 -> 组件 chunk 的动态导入映射，键的顺序与 widgets/index.ts 保持一致。
 // 新增组件时需要同步维护此表。
 export const widgetLoaders: Record<string, () => Promise<WidgetModule>> = {
-  "xhhao-com-admonition": () => import("../widgets/admonition"),
-  "xhhao-com-link-card": () => import("../widgets/link-card"),
-  "xhhao-com-action-button": () => import("../widgets/action-button"),
   "xhhao-com-alert": () => import("../widgets/alert"),
+  "xhhao-com-action-button": () => import("../widgets/action-button"),
+  "xhhao-com-link-card": () => import("../widgets/link-card"),
+  "xhhao-com-admonition": () => import("../widgets/admonition"),
   "xhhao-com-badge": () => import("../widgets/badge"),
   "xhhao-com-button": () => import("../widgets/button"),
   "xhhao-com-tab": () => import("../widgets/tab"),
@@ -35,4 +34,15 @@ export const widgetLoaders: Record<string, () => Promise<WidgetModule>> = {
   "xhhao-com-split": () => import("../widgets/split"),
   "xhhao-com-stepper": () => import("../widgets/stepper"),
   "xhhao-com-note": () => import("../widgets/note"),
+  "xhhao-com-file-tree": () => import("../widgets/file-tree"),
+  "xhhao-com-download-card": () => import("../widgets/download-card"),
+  "xhhao-com-image-compare": () => import("../widgets/image-compare"),
+  "xhhao-com-repo-card": () => import("../widgets/repo-card"),
+  "xhhao-com-review-card": () => import("../widgets/review-card"),
+  "xhhao-com-changelog": () => import("../widgets/changelog"),
+  "xhhao-com-audio-card": () => import("../widgets/audio-card"),
+  "xhhao-com-video-card": () => import("../widgets/video-card"),
+  "xhhao-com-api-card": () => import("../widgets/api-card"),
+  "xhhao-com-countdown": () => import("../widgets/countdown"),
+  "xhhao-com-qr-card": () => import("../widgets/qr-card"),
 };

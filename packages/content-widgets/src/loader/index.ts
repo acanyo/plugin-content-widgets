@@ -3,8 +3,8 @@ import type { WidgetModule } from "../widgets/types";
 import { widgetLoaders } from "./registry";
 
 const tags = Object.keys(widgetLoaders);
+const tagSet = new Set(tags);
 const selector = tags.join(",");
-const tagPriority = new Map(tags.map((tag, index) => [tag, index]));
 
 const moduleCache = new Map<string, Promise<WidgetModule>>();
 const elementTasks = new WeakMap<Element, Promise<void>>();
@@ -15,7 +15,9 @@ function handleIntersect(entries: IntersectionObserverEntry[], observer: Interse
       continue;
     }
     observer.unobserve(entry.target);
-    void mountElement(entry.target as HTMLElement).catch(reportMountError);
+    void mountElement(entry.target as HTMLElement).catch((error) =>
+      reportMountError(entry.target as HTMLElement, error),
+    );
   }
 }
 
@@ -27,10 +29,29 @@ const observer =
 function loadWidget(tag: string): Promise<WidgetModule> {
   let cached = moduleCache.get(tag);
   if (!cached) {
-    cached = widgetLoaders[tag]();
+    cached = widgetLoaders[tag]().catch((error) => {
+      moduleCache.delete(tag);
+      throw error;
+    });
     moduleCache.set(tag, cached);
   }
   return cached;
+}
+
+function findTopLevelWidgets(root: ParentNode): HTMLElement[] {
+  return Array.from(root.querySelectorAll(selector)).filter((node): node is HTMLElement => {
+    if (!(node instanceof HTMLElement)) {
+      return false;
+    }
+    let parent = node.parentElement;
+    while (parent && parent !== root) {
+      if (tagSet.has(parent.tagName.toLowerCase())) {
+        return false;
+      }
+      parent = parent.parentElement;
+    }
+    return true;
+  });
 }
 
 function mountElement(element: HTMLElement): Promise<void> {
@@ -38,7 +59,10 @@ function mountElement(element: HTMLElement): Promise<void> {
   if (existing) {
     return existing;
   }
-  const task = doMount(element);
+  const task = doMount(element).catch((error) => {
+    elementTasks.delete(element);
+    throw error;
+  });
   elementTasks.set(element, task);
   return task;
 }
@@ -49,13 +73,7 @@ async function doMount(element: HTMLElement): Promise<void> {
     return;
   }
 
-  // 先挂载内部嵌套的组件，保证父组件捕获到的是子组件渲染后的内容
-  const nested = Array.from(element.querySelectorAll(selector))
-    .filter((child): child is HTMLElement => child instanceof HTMLElement)
-    .sort((a, b) => priorityOf(a) - priorityOf(b));
-  for (const child of nested) {
-    await mountElement(child);
-  }
+  observer?.unobserve(element);
 
   if (!element.isConnected) {
     return;
@@ -64,26 +82,37 @@ async function doMount(element: HTMLElement): Promise<void> {
   if (!element.isConnected) {
     return;
   }
-  widget.mount(element);
+
+  // 先挂载父容器，再递归挂载插槽内的子组件，避免 innerHTML 序列化销毁子组件的事件与状态
+  const mounted = widget.mount(element);
+  if (!mounted?.wrapper.isConnected) {
+    return;
+  }
+
+  const nested = findTopLevelWidgets(mounted.wrapper);
+  await Promise.all(
+    nested.map((child) =>
+      mountElement(child).catch((error) => reportMountError(child, error)),
+    ),
+  );
 }
 
-function priorityOf(element: HTMLElement): number {
-  return tagPriority.get(element.tagName.toLowerCase()) ?? Number.MAX_SAFE_INTEGER;
-}
-
-function reportMountError(error: unknown) {
+function reportMountError(element: HTMLElement, error: unknown) {
+  if (element.isConnected) {
+    element.style.visibility = "visible";
+  }
   console.warn("[content-widgets] failed to mount widget", error);
 }
 
 function scan(root: ParentNode = document) {
-  for (const element of Array.from(root.querySelectorAll(selector))) {
-    if (!(element instanceof HTMLElement) || elementTasks.has(element)) {
+  for (const element of findTopLevelWidgets(root)) {
+    if (elementTasks.has(element)) {
       continue;
     }
     if (observer) {
       observer.observe(element);
     } else {
-      void mountElement(element).catch(reportMountError);
+      void mountElement(element).catch((error) => reportMountError(element, error));
     }
   }
 }
@@ -101,4 +130,5 @@ const api: XhhaoComContentWidgetsApi = {
 };
 
 window.XhhaoComContentWidgets = api;
+document.addEventListener("pjax:complete", () => scan());
 scanWhenReady();

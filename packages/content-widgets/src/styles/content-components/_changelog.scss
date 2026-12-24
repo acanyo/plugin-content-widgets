@@ -1,0 +1,182 @@
+// ========================================
+// Changelog 版本更新日志卡片
+// ========================================
+
+.xhhao-com-changelog {
+  margin: 1rem 0;
+  border: 1px solid var(--xhhao-com-border);
+  border-radius: 0.875rem;
+  background: var(--xhhao-com-bg-card);
+  color: var(--xhhao-com-text-1);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  .xhhao-com-changelog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--xhhao-com-border);
+    background: var(--xhhao-com-bg-2);
+  }
+
+  .xhhao-com-changelog-title-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .xhhao-com-changelog-version {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.14rem 0.58rem;
+    border-radius: 0.45rem;
+    background: #18181b;
+    color: #ffffff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .xhhao-com-changelog-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--xhhao-com-text-1);
+  }
+
+  .xhhao-com-changelog-tag {
+    padding: 0.1rem 0.48rem;
+    border-radius: 999px;
+    border: 1px solid var(--xhhao-com-border);
+    background: var(--xhhao-com-bg-card);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--xhhao-com-text-2);
+  }
+
+  .xhhao-com-changelog-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--xhhao-com-text-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .xhhao-com-changelog-link {
+    color: var(--xhhao-com-text-2) !important;
+    text-decoration: none !important;
+    font-weight: 500;
+
+    &:hover {
+      color: var(--xhhao-com-text-1) !important;
+    }
+  }
+
+  .xhhao-com-changelog-list {
+    margin: 0 !important;
+    padding: 0.85rem 1.15rem !important;
+    list-style: none !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.58rem;
+  }
+
+  .xhhao-com-changelog-item {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--xhhao-com-text-2);
+
+    &::before,
+    &::marker {
+      content: none !important;
+    }
+  }
+
+  .xhhao-com-changelog-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3.1rem;
+    padding: 0.1rem 0.45rem;
+    margin-top: 0.12rem;
+    border-radius: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    flex-shrink: 0;
+
+    &.is-added {
+      background: rgba(16, 185, 129, 0.12);
+      color: #059669;
+    }
+    &.is-fixed {
+      background: rgba(59, 130, 246, 0.12);
+      color: #2563eb;
+    }
+    &.is-changed {
+      background: rgba(245, 158, 11, 0.13);
+      color: #d97706;
+    }
+    &.is-breaking {
+      background: rgba(239, 68, 68, 0.13);
+      color: #dc2626;
+    }
+    &.is-removed {
+      background: rgba(100, 116, 139, 0.14);
+      color: #475569;
+    }
+    &.is-perf {
+      background: rgba(139, 92, 246, 0.13);
+      color: #7c3aed;
+    }
+  }
+
+  .xhhao-com-changelog-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .xhhao-com-changelog-empty {
+    padding: 1.25rem;
+    text-align: center;
+    font-size: 0.86rem;
+    color: var(--xhhao-com-text-3);
+  }
+}
+
+:where(.dark, [data-theme="dark"], [data-color-scheme="dark"]) .xhhao-com-changelog {
+  .xhhao-com-changelog-version {
+    background: #f4f4f5;
+    color: #18181b;
+  }
+
+  .xhhao-com-changelog-badge {
+    &.is-added {
+      color: #34d399;
+    }
+    &.is-fixed {
+      color: #60a5fa;
+    }
+    &.is-changed {
+      color: #fbbf24;
+    }
+    &.is-breaking {
+      color: #f87171;
+    }
+    &.is-removed {
+      color: #94a3b8;
+    }
+    &.is-perf {
+      color: #a78bfa;
+    }
+  }
+}

@@ -8,5 +8,5 @@ import { parseProps } from "../mount/parseProps";
 export const tag = "xhhao-com-quote";
 
 export function mount(element: HTMLElement) {
-  mountComponent(element, Quote, { ...parseProps(element), content: innerHtml(element) });
+  return mountComponent(element, Quote, { ...parseProps(element), content: innerHtml(element) });
 }

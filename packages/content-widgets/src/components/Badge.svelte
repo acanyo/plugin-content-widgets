@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { safeColor } from "./contentWidgetRenderUtils";
+
   type BadgeType = "default" | "info" | "success" | "warning" | "error";
 
   const badgeColors: Record<BadgeType, string> = {
@@ -21,7 +23,7 @@
     content?: string;
   } = $props();
 
-  let badgeColor = $derived(color || badgeColors[type] || badgeColors.default);
+  let badgeColor = $derived(safeColor(color, badgeColors[type] || badgeColors.default));
 </script>
 
 <span

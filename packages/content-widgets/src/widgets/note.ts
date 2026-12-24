@@ -8,5 +8,8 @@ import { parseProps } from "../mount/parseProps";
 export const tag = "xhhao-com-note";
 
 export function mount(element: HTMLElement) {
-  mountComponent(element, Note, { ...parseProps(element), content: innerHtml(element) });
+  return mountComponent(element, Note, {
+    ...parseProps(element, { booleans: ["rotate"] }),
+    content: innerHtml(element),
+  });
 }

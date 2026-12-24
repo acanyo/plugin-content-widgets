@@ -17,12 +17,14 @@ export function defineWidget(config: ContentWidgetConfig): ContentWidgetModule {
 export const contentField = (
   label = '内容',
   placeholder = '输入组件内容',
+  plainText?: boolean,
 ): ContentWidgetEditorField => ({
   name: 'innerHTML',
   label,
   type: 'textarea',
   source: 'innerHTML',
   placeholder,
+  ...(plainText ? { plainText } : {}),
 })
 
 export const attrField = (
@@ -48,6 +50,7 @@ export const listItemAttrField = (
   type: ContentWidgetEditorListItemField['type'] = 'text',
   placeholder?: string,
   options?: ContentWidgetEditorListItemField['options'],
+  accepts?: ContentWidgetEditorListItemField['accepts'],
 ): ContentWidgetEditorListItemField => ({
   name,
   label,
@@ -55,17 +58,20 @@ export const listItemAttrField = (
   source: 'attribute',
   placeholder,
   options,
+  accepts,
 })
 
 export const listItemContentField = (
   label = '内容',
   placeholder = '输入内容',
+  plainText?: boolean,
 ): ContentWidgetEditorListItemField => ({
   name: 'content',
   label,
   type: 'textarea',
   source: 'content',
   placeholder,
+  ...(plainText ? { plainText } : {}),
 })
 
 export const listField = ({
@@ -127,7 +133,8 @@ export const noteColorOptions = [
 ]
 
 export const badgeStatusOptions = [
-  { label: '默认', value: 'info' },
+  { label: '默认', value: 'default' },
+  { label: '信息', value: 'info' },
   { label: '成功', value: 'success' },
   { label: '警告', value: 'warning' },
   { label: '错误', value: 'error' },

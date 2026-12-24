@@ -53,11 +53,35 @@
 
   let preset = $derived(presets[type] || presets.tip);
   let resolvedAppearance = $derived(safeAppearance(appearance));
-  let customIcon = $derived(icon?.trim() || "");
-  let builtInIcon = $derived(contentWidgetIcons[iconName || preset.icon] || "");
+  let customIcon = $derived(typeof icon === "string" ? icon.trim() : "");
+  let builtInIcon = $derived(
+    iconName === "none" ? "" : contentWidgetIcons[iconName || preset.icon] || "",
+  );
+  let hasIcon = $derived(Boolean(customIcon || builtInIcon));
+  let shouldShowTitle = $derived(
+    showTitle || Boolean(typeof title === "string" && title.trim() !== ""),
+  );
+  function normalizeMarkdownContent(raw: string) {
+    const cleaned = raw.replace(/^[\u200B-\u200F\uFEFF]+/, "");
+    const lines = cleaned.replace(/\r\n?/g, "\n").split("\n");
+    const nonEmpty = lines.filter((line) => line.trim().length > 0);
+    if (nonEmpty.length === 0) {
+      return "";
+    }
+    const minIndent = Math.min(
+      ...nonEmpty.map((line) => {
+        const match = line.match(/^[ \t]*/);
+        return match ? match[0].length : 0;
+      }),
+    );
+    return (minIndent > 0 ? lines.map((line) => line.slice(minIndent)) : lines)
+      .join("\n")
+      .trim();
+  }
+
   let renderedContent = $derived(
     sanitizeMarkdownHtml(
-      marked.parse(content.replace(/^[\u200B-\u200F\uFEFF]/, ""), {
+      marked.parse(normalizeMarkdownContent(content), {
         async: false,
         breaks: true,
         gfm: true,
@@ -75,20 +99,24 @@
   {#if collapsible}
     <details open={defaultOpen}>
       <summary class="xhhao-com-admonition-title">
-        <span class="xhhao-com-admonition-icon" aria-hidden="true">
-          <ContentWidgetIcon {customIcon} {builtInIcon} />
-        </span>
+        {#if hasIcon}
+          <span class="xhhao-com-admonition-icon" aria-hidden="true">
+            <ContentWidgetIcon {customIcon} {builtInIcon} />
+          </span>
+        {/if}
         <strong>{title || preset.title}</strong>
         <span class="xhhao-com-admonition-chevron" aria-hidden="true">⌄</span>
       </summary>
       <div class="xhhao-com-admonition-body">{@html renderedContent}</div>
     </details>
   {:else}
-    {#if showTitle}
+    {#if shouldShowTitle}
       <div class="xhhao-com-admonition-title">
-        <span class="xhhao-com-admonition-icon" aria-hidden="true">
-          <ContentWidgetIcon {customIcon} {builtInIcon} />
-        </span>
+        {#if hasIcon}
+          <span class="xhhao-com-admonition-icon" aria-hidden="true">
+            <ContentWidgetIcon {customIcon} {builtInIcon} />
+          </span>
+        {/if}
         <strong>{title || preset.title}</strong>
       </div>
     {/if}

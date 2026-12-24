@@ -1,0 +1,140 @@
+// ========================================
+// ImageCompare 图片前后对比滑块
+// ========================================
+
+.xhhao-com-image-compare {
+  margin: 1rem 0 !important;
+  padding: 0 !important;
+
+  .xhhao-com-image-compare-stage {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--xhhao-com-border);
+    border-radius: 0.875rem;
+    background: var(--xhhao-com-bg-2);
+    user-select: none;
+    touch-action: none;
+    cursor: ew-resize;
+
+    &[data-ratio="16:9"] {
+      aspect-ratio: 16 / 9;
+    }
+    &[data-ratio="4:3"] {
+      aspect-ratio: 4 / 3;
+    }
+    &[data-ratio="1:1"] {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  .xhhao-com-image-compare-img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    margin: 0 !important;
+    pointer-events: none;
+  }
+
+  .xhhao-com-image-compare-stage[data-ratio="auto"] .xhhao-com-image-compare-after {
+    height: auto !important;
+  }
+
+  .xhhao-com-image-compare-before-wrap {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--xhhao-com-ic-pos, 50%)) 0 0);
+    pointer-events: none;
+  }
+
+  .xhhao-com-image-compare-label {
+    position: absolute;
+    top: 0.75rem;
+    z-index: 2;
+    padding: 0.22rem 0.62rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(6px);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    pointer-events: none;
+
+    &.is-before {
+      left: 0.75rem;
+    }
+    &.is-after {
+      right: 0.75rem;
+    }
+  }
+
+  .xhhao-com-image-compare-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--xhhao-com-ic-pos, 50%);
+    width: 2px;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .xhhao-com-image-compare-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    background: rgba(24, 24, 27, 0.8);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+
+    svg {
+      width: 1.05rem;
+      height: 1.05rem;
+    }
+  }
+
+  .xhhao-com-image-compare-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 4;
+
+    &:focus-visible ~ .xhhao-com-image-compare-divider .xhhao-com-image-compare-handle {
+      outline: 2px solid #3b82f6;
+      outline-offset: 2px;
+    }
+  }
+
+  .xhhao-com-image-compare-empty {
+    padding: 2rem 1rem;
+    border: 1px dashed var(--xhhao-com-border);
+    border-radius: 0.875rem;
+    background: var(--xhhao-com-bg-2);
+    color: var(--xhhao-com-text-3);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .xhhao-com-image-compare-caption {
+    margin: 0.5rem 0 0 !important;
+    font-size: 0.82rem;
+    color: var(--xhhao-com-text-3);
+    text-align: center;
+  }
+}

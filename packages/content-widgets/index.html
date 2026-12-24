@@ -3,28 +3,124 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>文章组件 Preview</title>
-    <link rel="stylesheet" href="./dist/content-widgets.css" />
-    <script src="./dist/content-widgets.iife.js"></script>
+    <title>文章组件全量预览（42 个组件）</title>
+    <script type="module" src="/src/index.ts"></script>
 
     <style>
-      :root { color-scheme: light; }
+      :root {
+        color-scheme: light;
+        --demo-bg: #f8fafc;
+        --demo-surface: #ffffff;
+        --demo-text: #111827;
+        --demo-muted: #64748b;
+        --demo-border: #e2e8f0;
+      }
+
+      :root.dark {
+        color-scheme: dark;
+        --demo-bg: #09090b;
+        --demo-surface: #111114;
+        --demo-text: #f4f4f5;
+        --demo-muted: #a1a1aa;
+        --demo-border: #27272a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
 
       body {
-        margin: 0 auto;
-        max-width: 1024px;
-        padding: 2rem;
-        color: #111827;
+        margin: 0;
+        background: var(--demo-bg);
+        color: var(--demo-text);
         font-family:
           ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         line-height: 1.7;
+        transition: background-color 0.2s, color 0.2s;
       }
 
-      h1,
-      h2 { line-height: 1.25; }
+      .demo-topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.75rem 1.5rem;
+        border-bottom: 1px solid var(--demo-border);
+        background: color-mix(in srgb, var(--demo-surface) 88%, transparent);
+        backdrop-filter: blur(10px);
+      }
 
-      section { margin: 2.2rem 0; }
-      section > * { margin: 1rem 0; }
+      .demo-topbar h1 {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+
+      .demo-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      .demo-nav a,
+      .demo-nav button {
+        padding: 0.35rem 0.75rem;
+        border: 1px solid var(--demo-border);
+        border-radius: 999px;
+        background: var(--demo-surface);
+        color: var(--demo-text);
+        font-size: 0.84rem;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .demo-nav a:hover,
+      .demo-nav button:hover {
+        border-color: #3b82f6;
+        color: #3b82f6;
+      }
+
+      article.demo-main {
+        margin: 0 auto;
+        max-width: 980px;
+        padding: 1.5rem 1.5rem 4rem;
+      }
+
+      .demo-category {
+        margin: 2.5rem 0 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--demo-border);
+        font-size: 1.35rem;
+        scroll-margin-top: 4.5rem;
+      }
+
+      .demo-card {
+        margin: 1.25rem 0;
+        padding: 1.25rem 1.5rem;
+        border: 1px solid var(--demo-border);
+        border-radius: 12px;
+        background: var(--demo-surface);
+      }
+
+      .demo-card h3 {
+        margin: 0 0 0.85rem;
+        color: var(--demo-muted);
+        font-size: 0.88rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .demo-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.65rem;
+      }
 
       .demo-grid {
         display: grid;
@@ -34,227 +130,554 @@
     </style>
   </head>
   <body>
-    <h1>文章组件</h1>
+    <header class="demo-topbar">
+      <h1>Halo 文章组件预览（42 个组件）</h1>
+      <nav class="demo-nav">
+        <a href="#cat-notice">提示 (6)</a>
+        <a href="#cat-layout">布局 (8)</a>
+        <a href="#cat-code">代码 (3)</a>
+        <a href="#cat-display">展示 (10)</a>
+        <a href="#cat-inline">行内 (4)</a>
+        <a href="#cat-new">新增 (11)</a>
+        <button id="toggle-theme" type="button">切换暗色</button>
+      </nav>
+    </header>
 
-    <section>
-      <h2>Alert</h2>
-      <xhhao-com-alert type="tip" title="提醒">这是一个从主题迁移到 Svelte 组件包的提示框。</xhhao-com-alert>
-      <xhhao-com-alert type="info" title="信息" card>卡片模式提示框。</xhhao-com-alert>
-      <xhhao-com-alert type="question" title="问题">这是一个问题提示框。</xhhao-com-alert>
-      <xhhao-com-alert type="warning" title="警告">警告状态提示框。</xhhao-com-alert>
-      <xhhao-com-alert type="error" title="错误">错误状态提示框。</xhhao-com-alert>
-    </section>
+    <article class="demo-main">
+      <!-- ==================== 一、提示 ==================== -->
+      <h2 id="cat-notice" class="demo-category">一、提示类（6）</h2>
 
-    <section>
-      <h2>Badge</h2>
-      <p>
-        <xhhao-com-badge type="success">已完成</xhhao-com-badge>
-        <xhhao-com-badge type="info">Halo 2.23</xhhao-com-badge>
-        <xhhao-com-badge type="warning" outline>Beta</xhhao-com-badge>
-        <xhhao-com-badge type="error">重要</xhhao-com-badge>
-      </p>
-    </section>
+      <section class="demo-card">
+        <h3>1. Alert 提示框（普通 / 卡片 / 无渐变）</h3>
+        <xhhao-com-alert type="tip" title="提醒">这是一个提醒提示框。</xhhao-com-alert>
+        <xhhao-com-alert type="info" title="信息（卡片模式）" card>卡片模式提示框，带柔和边框阴影。</xhhao-com-alert>
+        <xhhao-com-alert type="question" title="问题">这是一个问题提示框。</xhhao-com-alert>
+        <xhhao-com-alert type="warning" title="警告" gradient="false">关闭渐变背景的警告提示框。</xhhao-com-alert>
+        <xhhao-com-alert type="error" title="错误">错误状态提示框。</xhhao-com-alert>
+      </section>
 
-    <section>
-      <h2>Annotation</h2>
-      <p>
-        <xhhao-com-annotation note="迁移重点">插件不能依赖主题入口文件。</xhhao-com-annotation>
-      </p>
-    </section>
+      <section class="demo-card">
+        <h3>2. Admonition 增强提示框（支持 Markdown、折叠、嵌套组件、暗色自适应）</h3>
+        <xhhao-com-admonition type="success" appearance="auto" show-title>
+          支持 **加粗**、`行内代码` 与表格，同时支持内嵌组件：
 
-    <section>
-      <h2>CommandGroup</h2>
-      <xhhao-com-command-group title="构建组件包">
-        <xhhao-com-command prompt="$">pnpm install</xhhao-com-command>
-        <xhhao-com-command prompt="$">pnpm run check</xhhao-com-command>
-        <xhhao-com-command prompt="$">pnpm run build</xhhao-com-command>
-      </xhhao-com-command-group>
-    </section>
+          <xhhao-com-copy prompt="$">pnpm build</xhhao-com-copy>
+        </xhhao-com-admonition>
+        <xhhao-com-admonition type="warning" title="可折叠增强提示框" appearance="auto" collapsible default-open>
+          点标题栏可以展开或收起，并支持自定义配色与图标。
+        </xhhao-com-admonition>
+        <xhhao-com-admonition type="bug" title="无图标模式" appearance="auto" icon-name="none">
+          设置 `icon-name="none"` 后不会留下多余的空图标占位。
+        </xhhao-com-admonition>
+      </section>
 
-    <section>
-      <h2>Result</h2>
-      <xhhao-com-result type="success" title="构建成功">
-        已生成 content-widgets.iife.js 和 content-widgets.css。
-      </xhhao-com-result>
-    </section>
+      <section class="demo-card">
+        <h3>3. Tip 悬浮提示（支持悬停 / 触屏点击 / 键盘回车）</h3>
+        <p>
+          这是一段包含行内提示的文字：
+          <xhhao-com-tip tip="现在支持悬停、触屏点击和键盘 Enter/Space 触发，长文案也会自动换行。">
+            点击或悬停这里查看说明
+          </xhhao-com-tip>
+          。
+        </p>
+      </section>
 
-    <section>
-      <h2>ReadingTime</h2>
-      <p><xhhao-com-reading-time words="1280"></xhhao-com-reading-time></p>
-    </section>
+      <section class="demo-card">
+        <h3>4. Quote 引用</h3>
+        <xhhao-com-quote icon="“">
+          <p>保持清醒，保持热爱。组件包只负责渲染和交互，主题负责页面生命周期。</p>
+        </xhhao-com-quote>
+      </section>
 
-    <section>
-      <h2>Button</h2>
-      <p>
-        <xhhao-com-button href="https://www.xhhao.com" target="_blank">访问 Handsome</xhhao-com-button>
-        <xhhao-com-button type="secondary">次要按钮</xhhao-com-button>
-        <xhhao-com-button type="ghost">幽灵按钮</xhhao-com-button>
-      </p>
-    </section>
+      <section class="demo-card">
+        <h3>5. Note 便签</h3>
+        <div class="demo-grid">
+          <xhhao-com-note color="yellow">黄色便签，暗色模式也已专门适配。</xhhao-com-note>
+          <xhhao-com-note color="green" rotate>绿色旋转便签。</xhhao-com-note>
+          <xhhao-com-note color="blue">蓝色便签。</xhhao-com-note>
+          <xhhao-com-note color="pink" rotate>粉色旋转便签。</xhhao-com-note>
+          <xhhao-com-note color="purple">紫色便签。</xhhao-com-note>
+        </div>
+      </section>
 
-    <section>
-      <h2>Tab</h2>
-      <xhhao-com-tab tabs="概览,代码,说明" active="1" center>
-        <xhhao-com-tab-panel><p>第一个标签页内容。</p></xhhao-com-tab-panel>
-        <xhhao-com-tab-panel><xhhao-com-copy code="pnpm run build"></xhhao-com-copy></xhhao-com-tab-panel>
-        <xhhao-com-tab-panel><ul><li>支持嵌套 HTML</li><li>支持默认激活项</li></ul></xhhao-com-tab-panel>
-      </xhhao-com-tab>
-    </section>
+      <section class="demo-card">
+        <h3>6. Result 结果</h3>
+        <xhhao-com-result type="success" title="构建成功">已生成全量按需分包与插件 JAR。</xhhao-com-result>
+        <xhhao-com-result type="info" title="提示信息">当前插件已启用按需懒加载。</xhhao-com-result>
+        <xhhao-com-result type="warning" title="需要注意">请在升级前备份文章内容。</xhhao-com-result>
+        <xhhao-com-result type="error" title="操作失败">目标地址无法访问，请检查配置。</xhhao-com-result>
+      </section>
 
-    <section>
-      <h2>Copy</h2>
-      <xhhao-com-copy code="pnpm run check && pnpm run build"></xhhao-com-copy>
-      <xhhao-com-copy prompt=">" code="echo xhhao-com"></xhhao-com-copy>
-    </section>
+      <!-- ==================== 二、布局 ==================== -->
+      <h2 id="cat-layout" class="demo-category">二、布局类（8）</h2>
 
-    <section>
-      <h2>Folding</h2>
-      <xhhao-com-folding title="展开查看折叠内容">
-        <p>折叠面板可以放普通段落、列表和其他内容。</p>
-        <ul>
-          <li>保持原来的标签用法</li>
-          <li>交互由 Svelte 管理</li>
-        </ul>
-      </xhhao-com-folding>
-    </section>
+      <section class="demo-card">
+        <h3>7. Tab 标签页（支持方向键切换、嵌套交互组件、含逗号标题）</h3>
+        <xhhao-com-tab tabs="概览,代码,说明" active="1" center>
+          <xhhao-com-tab-panel title="概览, 简介"><p>第一个标签页内容（标题中带有英文逗号也不会被拆分）。</p></xhhao-com-tab-panel>
+          <xhhao-com-tab-panel title="内嵌复制命令"><xhhao-com-copy prompt="$">pnpm run build</xhhao-com-copy></xhhao-com-tab-panel>
+          <xhhao-com-tab-panel title="嵌套说明"><ul><li>支持嵌套可交互组件</li><li>支持键盘左右方向键切换</li></ul></xhhao-com-tab-panel>
+        </xhhao-com-tab>
+      </section>
 
-    <section>
-      <h2>Tip</h2>
-      <p>行内提示：<xhhao-com-tip tip="来自文章组件插件">悬停这里</xhhao-com-tip>。</p>
-    </section>
+      <section class="demo-card">
+        <h3>8. Folding 折叠面板</h3>
+        <xhhao-com-folding title="展开查看折叠内容">
+          <p>折叠面板可以放段落、列表，也可以直接嵌套复制命令等交互组件：</p>
+          <xhhao-com-copy prompt="$">sh gradlew build</xhhao-com-copy>
+        </xhhao-com-folding>
+      </section>
 
-    <section>
-      <h2>Blur</h2>
-      <p>模糊文字：<xhhao-com-blur>这里有一点剧透</xhhao-com-blur>。</p>
-    </section>
+      <section class="demo-card">
+        <h3>9. Split 分栏布局（窄屏自动折为单列）</h3>
+        <xhhao-com-split cols="2" gap="1rem">
+          <div><strong>左栏</strong><p>分栏组件第一列，支持自由放入富文本或子组件。</p></div>
+          <div><strong>右栏</strong><p>分栏组件第二列，移动端会自动折叠为单列。</p></div>
+        </xhhao-com-split>
+      </section>
 
-    <section>
-      <h2>Timeline</h2>
-      <xhhao-com-timeline>
-        <xhhao-com-timeline-item time="09:00">开始迁移组件。</xhhao-com-timeline-item>
-        <xhhao-com-timeline-item time="10:30">完成 Svelte 挂载器。</xhhao-com-timeline-item>
-        <xhhao-com-timeline-item time="11:00">生成独立 JS/CSS。</xhhao-com-timeline-item>
-      </xhhao-com-timeline>
-    </section>
+      <section class="demo-card">
+        <h3>10. Stepper 步骤</h3>
+        <xhhao-com-stepper>
+          <xhhao-com-step title="安装插件">在 Halo 控制台上传插件 JAR 并启用。</xhhao-com-step>
+          <xhhao-com-step title="编辑器插入">在文章编辑器输入 /文章组件 选择组件。</xhhao-com-step>
+          <xhhao-com-step title="前台按需渲染">页面仅加载实际用到的组件分包。</xhhao-com-step>
+        </xhhao-com-stepper>
+      </section>
 
-    <section>
-      <h2>Chat</h2>
-      <xhhao-com-chat>
-        <xhhao-com-chat-item
-          name="Handsome"
-          badge="LV10 大能"
-          avatar="https://api.dicebear.com/9.x/notionists/svg?seed=Handsome&backgroundColor=dbeafe"
-        >这个组件包能独立运行了吗？</xhhao-com-chat-item>
-        <xhhao-com-chat-item
-          name="文章组件"
-          badge="插件助手"
-          avatar="https://api.dicebear.com/9.x/notionists/svg?seed=Widgets&backgroundColor=dcfce7"
-          self
-        >可以，加载 dist 产物即可。</xhhao-com-chat-item>
-        <xhhao-com-chat-item name="System" system>无需实现 PJAX，只暴露 mount。</xhhao-com-chat-item>
-      </xhhao-com-chat>
-    </section>
+      <section class="demo-card">
+        <h3>11. Timeline 时间线</h3>
+        <xhhao-com-timeline>
+          <xhhao-com-timeline-item time="09:00">开始梳理全部 31 个文章组件。</xhhao-com-timeline-item>
+          <xhhao-com-timeline-item time="10:30">完成安全校验、暗色模式与主题隔离优化。</xhhao-com-timeline-item>
+          <xhhao-com-timeline-item time="11:00">完成嵌套保活、分包合并与全量测试。</xhhao-com-timeline-item>
+        </xhhao-com-timeline>
+      </section>
 
-    <section>
-      <h2>Quote</h2>
-      <xhhao-com-quote icon="“">
-        <p>组件包只负责渲染和交互，主题负责页面生命周期。</p>
-      </xhhao-com-quote>
-    </section>
+      <section class="demo-card">
+        <h3>12. CardList 卡片列表</h3>
+        <xhhao-com-card-list>
+          <ul>
+            <li><strong>按需加载</strong><br />单页只加载用到的组件 chunk</li>
+            <li><strong>主题兼容</strong><br />支持 :root 覆写与系统暗色模式</li>
+            <li><strong>嵌套保活</strong><br />容器内嵌交互组件事件不丢失</li>
+          </ul>
+        </xhhao-com-card-list>
+      </section>
 
-    <section>
-      <h2>Key</h2>
-      <p>快捷键：<xhhao-com-key cmd shift code="K"></xhhao-com-key>。</p>
-    </section>
+      <section class="demo-card">
+        <h3>13. LinkCard 外链卡片（四种版式：regular / compact / vertical / Kettu 行内悬浮预览）</h3>
 
-    <section>
-      <h2>CardList</h2>
-      <xhhao-com-card-list>
-        <ul>
-          <li>Alert</li>
-          <li>Copy</li>
-          <li>Timeline</li>
-          <li>Stepper</li>
-        </ul>
-      </xhhao-com-card-list>
-    </section>
+        <p style="margin: 0 0 1rem;">
+          <strong>行内悬浮预览（popover）</strong>：本次已发布
+          <xhhao-com-link-card
+            preset="github"
+            layout="popover"
+            appearance="auto"
+            href="https://github.com/acanyo/plugin-content-widgets"
+            title="v1.1.0 正式版"
+            description="为 Halo 文章提供 31 种按需加载的内容增强组件，支持暗色模式、嵌套保活与站内链接自动抓取。"
+            image="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
+            show-image
+          ></xhhao-com-link-card>
+          ，鼠标悬停或键盘聚焦即可像 Kettu 一样弹出竖版预览浮卡。
+        </p>
 
-    <section>
-      <h2>Pic</h2>
-      <xhhao-com-pic
-        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop"
-        caption="Content widgets preview"
-        width="100%"
-      ></xhhao-com-pic>
-    </section>
+        <xhhao-com-link-card
+          preset="github"
+          layout="regular"
+          appearance="auto"
+          href="https://github.com/acanyo/plugin-content-widgets"
+          title="regular 常规横版 · plugin-content-widgets"
+          description="为 Halo 文章提供 31 种按需加载的内容增强组件，包含提示框、标签页、命令组、外链卡片等丰富排版能力。"
+          image="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
+          show-image
+        ></xhhao-com-link-card>
 
-    <section>
-      <h2>Progress</h2>
-      <xhhao-com-progress label="迁移进度" value="78" color="#3A7"></xhhao-com-progress>
-      <xhhao-com-progress label="样式独立" value="92" color="#3AF"></xhhao-com-progress>
-    </section>
+        <xhhao-com-link-card
+          preset="bilibili"
+          layout="compact"
+          appearance="auto"
+          href="https://www.bilibili.com/video/BV1xx411c7mD"
+          title="compact 紧凑小卡 · 适合参考链接列表"
+        ></xhhao-com-link-card>
+        <xhhao-com-link-card
+          preset="docs"
+          layout="compact"
+          appearance="auto"
+          href="/archives/halo-content-widgets"
+          label="本站文章"
+          title="站内相对路径卡片示例（/archives/halo-content-widgets）"
+        ></xhhao-com-link-card>
 
-    <section>
-      <h2>EmojiClock</h2>
-      <p>当前时间：<xhhao-com-emoji-clock></xhhao-com-emoji-clock>。</p>
-    </section>
+        <div class="demo-grid" style="margin-top: 1rem;">
+          <xhhao-com-link-card
+            preset="github"
+            layout="vertical"
+            appearance="auto"
+            href="https://github.com/acanyo/plugin-content-widgets"
+            title="vertical 竖版封面卡 · Kettu 同款结构"
+            description="顶部域名栏 + 16:9 完整预览图 + 标题摘要 + 底部站点栏，放进分栏就是卡片墙。"
+            image="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80"
+            show-image
+          ></xhhao-com-link-card>
+          <xhhao-com-link-card
+            preset="bilibili"
+            layout="vertical"
+            appearance="auto"
+            href="https://www.bilibili.com/video/BV1xx411c7mD"
+            title="哔哩哔哩精选技术分享"
+            description="自动抓取网页 OG 封面图与描述，浅色/暗色主题无缝自适应。"
+            image="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80"
+            show-image
+          ></xhhao-com-link-card>
+        </div>
+      </section>
 
-    <section>
-      <h2>Status</h2>
-      <p>
-        <xhhao-com-status label="Halo" value=">= 2.23" type="info"></xhhao-com-status>
-        <xhhao-com-status label="状态" value="已完成" type="success"></xhhao-com-status>
-      </p>
-    </section>
+      <section class="demo-card">
+        <h3>14. Compare 对比</h3>
+        <xhhao-com-compare left-title="优化前" right-title="优化后">
+          <div><p>主题内置耦合、chunk 碎片化、嵌套组件事件丢失。</p></div>
+          <div><p>插件独立按需加载、嵌套交互保活、支持系统暗色与 .prose 隔离。</p></div>
+        </xhhao-com-compare>
+      </section>
 
-    <section>
-      <h2>TaskList</h2>
-      <xhhao-com-task-list>
-        <xhhao-com-task checked>完成 Svelte 内容组件包</xhhao-com-task>
-        <xhhao-com-task checked>统一 xhhao-com 标签协议</xhhao-com-task>
-        <xhhao-com-task>接入 Halo 插件前台资源注入</xhhao-com-task>
-      </xhhao-com-task-list>
-    </section>
+      <!-- ==================== 三、代码 ==================== -->
+      <h2 id="cat-code" class="demo-category">三、代码类（3）</h2>
 
-    <section>
-      <h2>Compare</h2>
-      <xhhao-com-compare left-title="主题内置" right-title="插件独立">
-        <div><p>依赖主题入口和主题构建。</p></div>
-        <div><p>插件注入 JS/CSS，主题只负责内容生命周期。</p></div>
-      </xhhao-com-compare>
-    </section>
+      <section class="demo-card">
+        <h3>15. Copy 复制命令</h3>
+        <xhhao-com-copy prompt="$">pnpm run check && pnpm run build</xhhao-com-copy>
+        <xhhao-com-copy prompt=">">echo "支持无提示符或自定义提示符"</xhhao-com-copy>
+        <xhhao-com-copy prompt="false">docker compose up -d</xhhao-com-copy>
+      </section>
 
-    <section>
-      <h2>Split</h2>
-      <xhhao-com-split cols="2" gap="1rem">
-        <div><strong>左栏</strong><p>分栏组件第一列。</p></div>
-        <div><strong>右栏</strong><p>分栏组件第二列。</p></div>
-      </xhhao-com-split>
-    </section>
+      <section class="demo-card">
+        <h3>16. CommandGroup 命令组（支持单行复制 + 整体复制）</h3>
+        <xhhao-com-command-group title="构建与打包">
+          <xhhao-com-command prompt="$">pnpm install</xhhao-com-command>
+          <xhhao-com-command prompt="$">pnpm build</xhhao-com-command>
+          <xhhao-com-command prompt="$">sh gradlew build --info --stacktrace --refresh-dependencies</xhhao-com-command>
+        </xhhao-com-command-group>
+      </section>
 
-    <section>
-      <h2>Stepper</h2>
-      <xhhao-com-stepper>
-        <xhhao-com-step title="提取组件">把 Preact 行为迁移为 Svelte 组件。</xhhao-com-step>
-        <xhhao-com-step title="独立样式">从主题 SCSS 中抽出组件 CSS。</xhhao-com-step>
-        <xhhao-com-step title="插件接入">后续由 Halo 插件注入资源。</xhhao-com-step>
-      </xhhao-com-stepper>
-    </section>
+      <section class="demo-card">
+        <h3>17. Key 快捷键</h3>
+        <p class="demo-row">
+          <span>搜索：<xhhao-com-key cmd code="K"></xhhao-com-key></span>
+          <span>格式化：<xhhao-com-key cmd shift code="P"></xhhao-com-key></span>
+          <span>正文兜底：<xhhao-com-key>Esc</xhhao-com-key></span>
+        </p>
+      </section>
 
-    <section>
-      <h2>Note</h2>
-      <div class="demo-grid">
-        <xhhao-com-note color="yellow">黄色便签。</xhhao-com-note>
-        <xhhao-com-note color="green" rotate>绿色旋转便签。</xhhao-com-note>
-        <xhhao-com-note color="blue">蓝色便签。</xhhao-com-note>
-        <xhhao-com-note color="pink" rotate>粉色旋转便签。</xhhao-com-note>
-      </div>
-    </section>
+      <!-- ==================== 四、展示 ==================== -->
+      <h2 id="cat-display" class="demo-category">四、展示类（10）</h2>
 
-    <section>
-      <h2>Bilibili</h2>
-      <xhhao-com-bilibili bvid="BV1xx411c7mD" title="哔哩哔哩视频"></xhhao-com-bilibili>
-      <xhhao-com-bilibili></xhhao-com-bilibili>
-    </section>
+      <section class="demo-card">
+        <h3>18. Chat 聊天气泡（含破图自动回退首字母）</h3>
+        <xhhao-com-chat>
+          <xhhao-com-chat-item name="Ryan Wang" badge="Halo 作者">
+            你好呀，文章组件现在的暗色和移动端适配都做好了吗？
+          </xhhao-com-chat-item>
+          <xhhao-com-chat-item name="Handsome" badge="我" self>
+            都做好啦，还支持多行换行、嵌套保活和附件库选头像。
+          </xhhao-com-chat-item>
+          <xhhao-com-chat-item name="系统提示" system>
+            头像未设置或加载失败时会自动显示昵称首字母
+          </xhhao-com-chat-item>
+        </xhhao-com-chat>
+      </section>
+
+      <section class="demo-card">
+        <h3>19. Pic 图片（正常图 / 空占位）</h3>
+        <xhhao-com-pic src="" caption="未填图片地址时的离线占位效果"></xhhao-com-pic>
+      </section>
+
+      <section class="demo-card">
+        <h3>20. Pdf PDF 预览（空占位 / 有效链接样式）</h3>
+        <xhhao-com-pdf src="" title="未设置地址时的安全占位"></xhhao-com-pdf>
+      </section>
+
+      <section class="demo-card">
+        <h3>21. Bilibili 哔哩哔哩视频（支持粘贴完整链接）</h3>
+        <xhhao-com-bilibili
+          bvid="https://www.bilibili.com/video/BV1xx411c7mD?p=1"
+          title="哔哩哔哩演示视频"
+        ></xhhao-com-bilibili>
+      </section>
+
+      <section class="demo-card">
+        <h3>22. Progress 进度条</h3>
+        <xhhao-com-progress label="迁移进度" value="78" color="#22c55e"></xhhao-com-progress>
+        <xhhao-com-progress label="样式隔离" value="95" color="#3b82f6"></xhhao-com-progress>
+      </section>
+
+      <section class="demo-card">
+        <h3>23. Status 状态</h3>
+        <p class="demo-row">
+          <xhhao-com-status label="Halo" type="info">>= 2.28</xhhao-com-status>
+          <xhhao-com-status label="构建" type="success">正常</xhhao-com-status>
+          <xhhao-com-status label="版本" type="warning">Beta</xhhao-com-status>
+          <xhhao-com-status label="状态" type="error">异常</xhhao-com-status>
+          <xhhao-com-status label="默认" type="default">待定</xhhao-com-status>
+        </p>
+      </section>
+
+      <section class="demo-card">
+        <h3>24. Badge 徽标</h3>
+        <p class="demo-row">
+          <xhhao-com-badge type="default">默认</xhhao-com-badge>
+          <xhhao-com-badge type="info">Halo 2.28</xhhao-com-badge>
+          <xhhao-com-badge type="success">已完成</xhhao-com-badge>
+          <xhhao-com-badge type="warning" outline>Beta 描边</xhhao-com-badge>
+          <xhhao-com-badge type="error">重要</xhhao-com-badge>
+        </p>
+      </section>
+
+      <section class="demo-card">
+        <h3>25. Button 按钮</h3>
+        <p class="demo-row">
+          <xhhao-com-button href="https://www.xhhao.com" target="_blank">主要按钮</xhhao-com-button>
+          <xhhao-com-button type="secondary" href="#cat-display">次要按钮</xhhao-com-button>
+          <xhhao-com-button type="ghost" href="#cat-display">幽灵按钮</xhhao-com-button>
+        </p>
+      </section>
+
+      <section class="demo-card">
+        <h3>26. ActionButton 增强按钮</h3>
+        <p class="demo-row">
+          <xhhao-com-action-button href="https://www.xhhao.com" target="_blank" shape="square" preset="blue-solid" appearance="auto" icon-name="external-link" icon-position="after">
+            纯色小圆角
+          </xhhao-com-action-button>
+          <xhhao-com-action-button href="https://www.xhhao.com" target="_blank" shape="rounded" preset="sunset-gradient" appearance="auto" icon-name="sparkles" icon-position="before">
+            日落渐变
+          </xhhao-com-action-button>
+          <xhhao-com-action-button href="https://www.xhhao.com" target="_blank" shape="pill" preset="green-solid" appearance="auto" icon-name="download" icon-position="before">
+            胶囊下载
+          </xhhao-com-action-button>
+        </p>
+      </section>
+
+      <section class="demo-card">
+        <h3>27. TaskList 任务清单</h3>
+        <xhhao-com-task-list>
+          <xhhao-com-task checked>完成全部 31 个组件安全校验与属性修复</xhhao-com-task>
+          <xhhao-com-task checked>完成暗色模式与宿主主题 .prose 隔离</xhhao-com-task>
+          <xhhao-com-task>视觉复核 UI 风格与间距细节</xhhao-com-task>
+        </xhhao-com-task-list>
+      </section>
+
+      <!-- ==================== 五、行内 ==================== -->
+      <h2 id="cat-inline" class="demo-category">五、行内类（4）</h2>
+
+      <section class="demo-card">
+        <h3>28. EmojiClock 表情时钟（悬停看精确时间）</h3>
+        <p>当前时间：<xhhao-com-emoji-clock></xhhao-com-emoji-clock></p>
+      </section>
+
+      <section class="demo-card">
+        <h3>29. Blur 模糊文本（支持悬停 / 触屏点击 / 键盘切换）</h3>
+        <p>剧透保护：<xhhao-com-blur>点击或悬停即可清晰显示这段隐藏内容</xhhao-com-blur>。</p>
+      </section>
+
+      <section class="demo-card">
+        <h3>30. Annotation 批注</h3>
+        <p>
+          <xhhao-com-annotation note="核心优势">插件支持按需加载与自动主题适配</xhhao-com-annotation>
+          ，无需修改主题模板。
+        </p>
+      </section>
+
+      <section class="demo-card">
+        <h3>31. ReadingTime 阅读时间（留空自动统计本页正文）</h3>
+        <p>
+          自动统计本页：<xhhao-com-reading-time></xhhao-com-reading-time>
+          &nbsp;&nbsp;手动指定：<xhhao-com-reading-time words="1280"></xhhao-com-reading-time>
+        </p>
+      </section>
+
+      <!-- ==================== 六、新增 11 个组件 ==================== -->
+      <h2 id="cat-new" class="demo-category">六、新增组件（11）</h2>
+
+      <section class="demo-card">
+        <h3>32. FileTree 项目目录树（可折叠文件夹、新增/修改高亮、右侧注释）</h3>
+        <xhhao-com-file-tree title="plugin-content-widgets" default-open="true">
+src/
+  main/java/
+    ! ContentWidgetsHeadProcessor.java # 注入 42 个按需组件标签
+  packages/content-widgets/src/
+    components/
+      + FileTree.svelte # 项目目录树
+      + DownloadCard.svelte # 资源下载卡
+      + ImageCompare.svelte # 图片前后对比滑块
+    styles/
+      base.scss # 主题变量与暗色模式
+package.json # monorepo 工作区配置
+        </xhhao-com-file-tree>
+      </section>
+
+      <section class="demo-card">
+        <h3>33. DownloadCard 资源下载 / 网盘卡片（多源按钮 + 提取码 / SHA-256 一键复制）</h3>
+        <xhhao-com-download-card
+          title="plugin-content-widgets 安装包"
+          version="v1.2.0"
+          size="3.6 MB"
+          updated="2026-12-24"
+          description="适用于 Halo 2.28+，包含 42 款按需加载文章增强组件与 Kettu 风格卡片。"
+          code="halo"
+          sha256="9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+        >
+          <xhhao-com-download-item label="GitHub Release" href="https://github.com/acanyo/plugin-content-widgets" primary></xhhao-com-download-item>
+          <xhhao-com-download-item label="夸克网盘" href="https://pan.quark.cn" code="8k2p"></xhhao-com-download-item>
+          <xhhao-com-download-item label="百度网盘" href="https://pan.baidu.com" code="m9x3"></xhhao-com-download-item>
+        </xhhao-com-download-card>
+      </section>
+
+      <section class="demo-card">
+        <h3>34. ImageCompare 图片前后对比滑块（支持鼠标 / 触屏拖拽与方向键）</h3>
+        <xhhao-com-image-compare
+          before="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80"
+          after="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80"
+          before-label="浅色工作台"
+          after-label="暗色代码屏"
+          initial="48"
+          ratio="16:9"
+          caption="拖动中间滑块对比两张画面"
+        ></xhhao-com-image-compare>
+      </section>
+
+      <section class="demo-card">
+        <h3>35. RepoCard 开源项目卡（GitHub / Gitee 自动识别）</h3>
+        <xhhao-com-repo-card
+          repo="halo-dev/halo"
+          version="v2.28.0"
+          description="强大易用的开源建站工具，支持丰富的插件与主题生态。"
+          language="Java"
+          stars="35.2k"
+          forks="9.8k"
+          license="GPL-3.0"
+          updated="2026-12"
+        ></xhhao-com-repo-card>
+        <xhhao-com-repo-card
+          repo="https://gitee.com/xhhao/plugin-content-widgets"
+          version="v1.2.0"
+          description="Halo 文章内容增强组件插件，支持 42 种按需加载富交互排版组件。"
+          language="TypeScript"
+          stars="1.2k"
+          forks="186"
+          license="GPL-3.0"
+        ></xhhao-com-repo-card>
+      </section>
+
+      <section class="demo-card">
+        <h3>36. ReviewCard 评测打分 &amp; 优缺点卡</h3>
+        <xhhao-com-review-card
+          title="Halo 文章增强组件 v1.2"
+          subtitle="博客写作与阅读体验评测"
+          score="4.8"
+          max-score="5"
+          verdict="强烈推荐"
+          summary="42 个组件全部按需分包，视觉克制统一，浅色与暗色模式都能自然融入主题。"
+        >
+          <xhhao-com-review-item type="pro">单页只加载文章用到的组件 chunk，首屏几乎零负担</xhhao-com-review-item>
+          <xhhao-com-review-item type="pro">LinkCard 升级为 Kettu 同款四种版式，并支持站内链接自动读取</xhhao-com-review-item>
+          <xhhao-com-review-item type="pro">二维码卡在暗色模式下保留白底静区，扫码无障碍</xhhao-com-review-item>
+          <xhhao-com-review-item type="con">部分复合列表组件字段较多，建议配合编辑器实时预览边改边看</xhhao-com-review-item>
+        </xhhao-com-review-card>
+      </section>
+
+      <section class="demo-card">
+        <h3>37. Changelog 版本更新日志</h3>
+        <xhhao-com-changelog
+          version="v1.2.0"
+          date="2026-12-24"
+          title="全量扩充至 42 款文章增强组件"
+          tag="Latest"
+          href="https://github.com/acanyo/plugin-content-widgets"
+        >
+          <xhhao-com-changelog-item type="added">新增目录树、资源下载卡、图片对比滑块等 11 款高频组件</xhhao-com-changelog-item>
+          <xhhao-com-changelog-item type="changed">LinkCard 新增 regular / compact / vertical / popover 四种 Kettu 风格版式</xhhao-com-changelog-item>
+          <xhhao-com-changelog-item type="perf">保持组件级按需懒加载与 DOMPurify 延迟拆包</xhhao-com-changelog-item>
+          <xhhao-com-changelog-item type="fixed">修复 ContentWidgetsHeadProcessor 多构造函数缺少 @Autowired 导致启动异常的问题</xhhao-com-changelog-item>
+        </xhhao-com-changelog>
+      </section>
+
+      <section class="demo-card">
+        <h3>38. AudioCard 轻量音频 / 播客播放卡</h3>
+        <xhhao-com-audio-card
+          title="第 12 期：Halo 插件工程化与按需分包实践"
+          artist="独立开发播客"
+          duration="18:42"
+          cover="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80"
+        ></xhhao-com-audio-card>
+      </section>
+
+      <section class="demo-card">
+        <h3>39. VideoCard 通用视频播放卡（支持附件 MP4 直链 / YouTube）</h3>
+        <xhhao-com-video-card
+          title="通用视频占位样式（可在 Halo 附件库选择 MP4 或粘贴 YouTube 链接）"
+          ratio="16:9"
+          caption="支持 16:9 / 4:3 / 21:9 画幅、封面图与 YouTube 无 Cookie 嵌入"
+        ></xhhao-com-video-card>
+      </section>
+
+      <section class="demo-card">
+        <h3>40. ApiCard 接口说明卡（方法徽章 + 路径复制 + 参数表）</h3>
+        <xhhao-com-api-card
+          method="GET"
+          path="/apis/console.api.content-widgets.xhhao.com/v1alpha1/link-metadata"
+          summary="读取外部网页标题、描述、站点图标与 OG 预览图（内置 SSRF 防护与重定向校验）。"
+          auth="管理员鉴权"
+          status="200 OK"
+        >
+          <xhhao-com-api-param name="url" in="query" type="string" required>需要解析的目标 http/https 链接地址</xhhao-com-api-param>
+          <xhhao-com-api-param name="timeout" in="query" type="integer">可选超时毫秒数，默认由服务端限制</xhhao-com-api-param>
+        </xhhao-com-api-card>
+      </section>
+
+      <section class="demo-card">
+        <h3>41. Countdown 倒计时 / 纪念日天数（精密左右卡 / 机械翻页钟 / 极简单行条）</h3>
+        <xhhao-com-countdown
+          title="距离 2027 新年"
+          start="2026-01-01 00:00"
+          target="2027-01-01 00:00"
+          mode="countdown"
+          variant="card"
+          description="设置 start 后自动显示年度进度条，切到后台自动暂停计时。"
+        ></xhhao-com-countdown>
+        <xhhao-com-countdown
+          title="v2.0 正式发布倒计时"
+          target="2027-01-01 00:00"
+          mode="countdown"
+          variant="flip"
+          description="机械翻页钟风格，深色数字块配合中缝折痕，浅/暗模式均高对比。"
+        ></xhhao-com-countdown>
+        <xhhao-com-countdown
+          title="本站已稳定运行"
+          target="2024-01-01 00:00"
+          mode="countup"
+          variant="minimal"
+        ></xhhao-com-countdown>
+      </section>
+
+      <section class="demo-card">
+        <h3>42. QrCard 二维码 / 联系赞赏卡（暗色模式自动保留白底静区）</h3>
+        <xhhao-com-qr-card
+          title="关注与赞赏"
+          description="单码时自动切换横向图文排版，多码时自动均分网格展示。"
+        >
+          <xhhao-com-qr-item label="微信公众号" badge="推荐" tip="每周分享 Halo 插件更新与效率工具"></xhhao-com-qr-item>
+          <xhhao-com-qr-item label="交流群 / 赞赏码" tip="扫码加入插件交流群或请作者喝杯咖啡"></xhhao-com-qr-item>
+        </xhhao-com-qr-card>
+      </section>
+    </article>
+
+    <script>
+      const btn = document.getElementById("toggle-theme");
+      btn.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        btn.textContent = isDark ? "切换浅色" : "切换暗色";
+      });
+    </script>
   </body>
 </html>

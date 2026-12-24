@@ -1,15 +1,16 @@
-.xhhao-com-task-list {
+ul.xhhao-com-task-list {
   display: grid;
   gap: 0.55em;
   margin: 1em 0;
   padding: 0;
   list-style: none;
 
-  .xhhao-com-task {
+  li.xhhao-com-task {
     display: grid;
     grid-template-columns: 1.25em minmax(0, 1fr);
     gap: 0.55em;
     align-items: start;
+    margin: 0;
     padding: 0.48em 0.62em;
     border-radius: 0.48em;
     background: var(--xhhao-com-bg-2);

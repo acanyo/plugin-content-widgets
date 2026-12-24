@@ -32,6 +32,28 @@ const fieldValueHandlers: Record<string, Record<string, FieldValueHandler>> = {
       }
     },
   },
+  'xhhao-com-copy': {
+    innerHTML(widget) {
+      if (!('code' in widget.attributes)) return widget
+      const nextAttributes = { ...widget.attributes }
+      delete nextAttributes.code
+      return {
+        ...widget,
+        attributes: nextAttributes,
+      }
+    },
+  },
+  'xhhao-com-status': {
+    innerHTML(widget) {
+      if (!('value' in widget.attributes)) return widget
+      const nextAttributes = { ...widget.attributes }
+      delete nextAttributes.value
+      return {
+        ...widget,
+        attributes: nextAttributes,
+      }
+    },
+  },
 }
 
 export function applyContentWidgetFieldValue(

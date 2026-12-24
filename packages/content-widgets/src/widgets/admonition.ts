@@ -8,5 +8,8 @@ import { parseProps } from "../mount/parseProps";
 export const tag = "xhhao-com-admonition";
 
 export function mount(element: HTMLElement) {
-  mountComponent(element, Admonition, { ...parseProps(element), content: innerHtml(element) });
+  return mountComponent(element, Admonition, {
+    ...parseProps(element, { booleans: ["showTitle", "collapsible", "defaultOpen"] }),
+    content: innerHtml(element),
+  });
 }

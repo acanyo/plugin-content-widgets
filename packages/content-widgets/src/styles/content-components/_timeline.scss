@@ -1,7 +1,7 @@
 // ========================================
 // Timeline 时间线
 // ========================================
-.xhhao-com-timeline {
+ol.xhhao-com-timeline {
   --xhhao-com-timeline-line: color-mix(in srgb, var(--xhhao-com-border) 78%, transparent);
   --xhhao-com-timeline-dot: var(--xhhao-com-primary);
 
@@ -23,11 +23,13 @@
     background: linear-gradient(var(--xhhao-com-timeline-line), transparent);
   }
 
-  .xhhao-com-timeline-item {
+  li.xhhao-com-timeline-item {
     display: grid;
     grid-template-columns: 1.15em minmax(0, 1fr);
     gap: 0.85em;
     position: relative;
+    margin: 0;
+    padding: 0;
   }
 
   .xhhao-com-timeline-marker {
@@ -86,10 +88,16 @@
 }
 
 @media (max-width: 560px) {
-  .xhhao-com-timeline {
+  ol.xhhao-com-timeline {
     .xhhao-com-timeline-body {
       grid-template-columns: 1fr;
       gap: 0.15em;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ol.xhhao-com-timeline .xhhao-com-timeline-body {
+    transition: none;
   }
 }

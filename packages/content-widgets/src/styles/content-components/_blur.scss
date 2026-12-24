@@ -2,8 +2,23 @@
 // Blur 模糊遮罩
 // ========================================
 .xhhao-com-blur {
+  cursor: pointer;
+  border-radius: 0.2em;
   transition: filter 0.2s;
   filter: blur(4px);
 
-  &:hover { filter: blur(0); }
+  &:hover,
+  &:focus-visible,
+  &.xhhao-com-blur-revealed {
+    filter: blur(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--xhhao-com-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xhhao-com-blur { transition: none; }
 }

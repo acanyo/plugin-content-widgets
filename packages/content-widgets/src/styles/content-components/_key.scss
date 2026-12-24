@@ -1,12 +1,13 @@
 // ========================================
 // Key 按键
 // ========================================
-.xhhao-com-key {
+kbd.xhhao-com-key {
   display: inline-block;
   margin: 0.1em;
-  padding: 0 0.2em 0.1em;
-  border-radius: 0.2em;
-  box-shadow: inset 0 -0.15em 0 var(--xhhao-com-bg-soft);
+  padding: 0.05em 0.35em 0.15em;
+  border: 1px solid var(--xhhao-com-border);
+  border-radius: 0.25em;
+  box-shadow: inset 0 -0.15em 0 var(--xhhao-com-border);
   background-color: var(--xhhao-com-bg-soft);
   font-family: var(--xhhao-com-font-monospace);
   font-size: 0.9em;
@@ -17,6 +18,7 @@
   user-select: none;
 
   &:active {
+    border-color: var(--xhhao-com-primary);
     box-shadow: inset 0 -0.1em 0 var(--xhhao-com-primary);
     background-color: var(--xhhao-com-primary-soft);
     color: var(--xhhao-com-primary);

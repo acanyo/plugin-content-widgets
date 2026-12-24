@@ -3,14 +3,22 @@
 // ========================================
 .xhhao-com-split {
   display: grid;
+  grid-template-columns: var(--xhhao-com-split-cols, repeat(2, minmax(0, 1fr)));
   margin: 1em 0;
 
   > div {
+    min-width: 0;
     padding: 0.8em 1em;
     border-radius: 0.5em;
     background-color: var(--xhhao-com-bg-2);
 
     > *:first-child { margin-top: 0; }
     > *:last-child { margin-bottom: 0; }
+  }
+}
+
+@media (max-width: 640px) {
+  .xhhao-com-split {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

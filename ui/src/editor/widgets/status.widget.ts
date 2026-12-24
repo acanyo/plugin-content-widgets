@@ -13,7 +13,7 @@ export default defineWidget({
   fields: [
     attrField('label', '标签', 'text', '状态'),
     attrField('type', '状态', 'select', undefined, badgeStatusOptions),
-    attrField('color', '自定义颜色', 'text', '#2fb579'),
+    attrField('color', '自定义颜色', 'color', '#2fb579'),
     contentField('状态值', '正常'),
   ],
 })

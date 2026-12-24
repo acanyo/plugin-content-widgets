@@ -27,7 +27,9 @@ export default defineWidget({
       },
       itemFields: [
         listItemAttrField('name', '昵称', 'text', '小明'),
-        listItemAttrField('avatar', '头像 URL', 'text', 'https://...'),
+        listItemAttrField('avatar', '头像 URL', 'attachment', 'https://...', undefined, [
+          'image/*',
+        ]),
         listItemAttrField('badge', '徽标', 'text', '作者'),
         listItemAttrField('self', '自己', 'checkbox'),
         listItemAttrField('system', '系统消息', 'checkbox'),

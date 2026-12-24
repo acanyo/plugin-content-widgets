@@ -1,0 +1,195 @@
+// ========================================
+// ReviewCard 评测打分 & 优缺点卡片
+// ========================================
+
+.xhhao-com-review-card {
+  margin: 1rem 0;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--xhhao-com-border);
+  border-radius: 0.875rem;
+  background: var(--xhhao-com-bg-card);
+  color: var(--xhhao-com-text-1);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+
+  .xhhao-com-review-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .xhhao-com-review-card-heading {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .xhhao-com-review-card-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .xhhao-com-review-card-title {
+    font-size: 1.02rem;
+    font-weight: 650;
+    color: var(--xhhao-com-text-1);
+  }
+
+  .xhhao-com-review-card-verdict {
+    padding: 0.12rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    background: rgba(16, 185, 129, 0.1);
+    color: #059669;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+
+  .xhhao-com-review-card-subtitle {
+    margin: 0.28rem 0 0 !important;
+    font-size: 0.85rem;
+    color: var(--xhhao-com-text-3);
+  }
+
+  .xhhao-com-review-card-score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.22rem;
+    flex-shrink: 0;
+  }
+
+  .xhhao-com-review-card-score-num {
+    display: flex;
+    align-items: baseline;
+    gap: 0.2rem;
+    font-variant-numeric: tabular-nums;
+
+    strong {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--xhhao-com-text-1);
+    }
+
+    span {
+      font-size: 0.8rem;
+      color: var(--xhhao-com-text-3);
+    }
+  }
+
+  .xhhao-com-review-card-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.12rem;
+  }
+
+  .xhhao-com-review-card-star {
+    width: 0.92rem;
+    height: 0.92rem;
+    color: var(--xhhao-com-border);
+
+    &.is-filled {
+      color: #f59e0b;
+    }
+
+    &.is-half {
+      color: #fbbf24;
+      opacity: 0.65;
+    }
+  }
+
+  .xhhao-com-review-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.85rem;
+  }
+
+  .xhhao-com-review-card-col {
+    padding: 0.85rem 0.95rem;
+    border-radius: 0.7rem;
+    border: 1px solid var(--xhhao-com-border);
+    background: var(--xhhao-com-bg-2);
+
+    &.is-pros {
+      border-color: rgba(16, 185, 129, 0.24);
+      .xhhao-com-review-card-col-title,
+      .xhhao-com-review-card-mark {
+        color: #059669;
+      }
+    }
+
+    &.is-cons {
+      border-color: rgba(239, 68, 68, 0.24);
+      .xhhao-com-review-card-col-title,
+      .xhhao-com-review-card-mark {
+        color: #dc2626;
+      }
+    }
+  }
+
+  .xhhao-com-review-card-col-title {
+    font-size: 0.82rem;
+    font-weight: 650;
+    margin-bottom: 0.5rem;
+  }
+
+  .xhhao-com-review-card-list {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+  }
+
+  .xhhao-com-review-card-item {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--xhhao-com-text-2);
+
+    &::before,
+    &::marker {
+      content: none !important;
+    }
+  }
+
+  .xhhao-com-review-card-mark {
+    font-weight: 700;
+    flex-shrink: 0;
+    line-height: 1.45;
+  }
+
+  .xhhao-com-review-card-summary {
+    margin: 0 !important;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--xhhao-com-border);
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--xhhao-com-text-2);
+  }
+}
+
+:where(.dark, [data-theme="dark"], [data-color-scheme="dark"]) .xhhao-com-review-card {
+  .xhhao-com-review-card-verdict,
+  .xhhao-com-review-card-col.is-pros .xhhao-com-review-card-col-title,
+  .xhhao-com-review-card-col.is-pros .xhhao-com-review-card-mark {
+    color: #34d399;
+  }
+
+  .xhhao-com-review-card-col.is-cons .xhhao-com-review-card-col-title,
+  .xhhao-com-review-card-col.is-cons .xhhao-com-review-card-mark {
+    color: #f87171;
+  }
+}

@@ -5,6 +5,7 @@
 
   .xhhao-com-annotation-note {
     display: inline-block;
+    max-width: 100%;
     margin-inline-start: 0.35em;
     padding: 0.05em 0.45em;
     border-radius: 0.35em;
@@ -12,6 +13,7 @@
     color: var(--xhhao-com-primary);
     font-size: 0.78em;
     font-weight: 800;
+    overflow-wrap: anywhere;
     vertical-align: 0.08em;
   }
 }

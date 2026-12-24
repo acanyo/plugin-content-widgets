@@ -10,5 +10,5 @@ export default defineWidget({
   attributes: { prompt: '$' },
   innerHTML: 'pnpm install',
   keywords: ['copy', 'code'],
-  fields: [attrField('prompt', '提示符', 'text', '$'), contentField('代码', 'pnpm install')],
+  fields: [attrField('prompt', '提示符', 'text', '$'), contentField('代码', 'pnpm install', true)],
 })

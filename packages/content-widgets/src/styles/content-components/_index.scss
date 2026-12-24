@@ -94,3 +94,36 @@
 
 // Note 便签
 @use 'note';
+
+// FileTree 目录树
+@use 'file-tree';
+
+// DownloadCard 资源下载卡片
+@use 'download-card';
+
+// ImageCompare 图片对比滑块
+@use 'image-compare';
+
+// RepoCard 开源项目卡片
+@use 'repo-card';
+
+// ReviewCard 评测打分卡片
+@use 'review-card';
+
+// Changelog 版本更新日志
+@use 'changelog';
+
+// AudioCard 音频卡片
+@use 'audio-card';
+
+// VideoCard 通用视频卡片
+@use 'video-card';
+
+// ApiCard 接口说明卡片
+@use 'api-card';
+
+// Countdown 倒计时卡片
+@use 'countdown';
+
+// QrCard 二维码卡片
+@use 'qr-card';

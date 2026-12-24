@@ -101,4 +101,12 @@ public class LinkMetadataEndpointTest {
         mutableResult[0] = InetAddress.getByAddress(new byte[] {1, 1, 1, 1});
         assertArrayEquals(expected, resolver.resolve("example.com"));
     }
+
+    @Test
+    void skipsOembedWhenPrimaryMetadataIsComplete() {
+        assertFalse(LinkMetadataEndpoint.shouldFetchOembed("Title", "Description", "https://example.com/a.png"));
+        assertEquals(true, LinkMetadataEndpoint.shouldFetchOembed("", "Description", "https://example.com/a.png"));
+        assertEquals(true, LinkMetadataEndpoint.shouldFetchOembed("Title", "", "https://example.com/a.png"));
+        assertEquals(true, LinkMetadataEndpoint.shouldFetchOembed("Title", "Description", ""));
+    }
 }

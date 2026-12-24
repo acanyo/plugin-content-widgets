@@ -5,6 +5,7 @@ import {
   targetOptions,
   appearanceOptions,
   contentWidgetIconOptions,
+  linkCardLayoutOptions,
   linkCardPresetOptions,
 } from './appearance'
 
@@ -17,6 +18,7 @@ export default defineWidget({
   tagName: 'xhhao-com-link-card',
   attributes: {
     preset: 'github',
+    layout: 'regular',
     href: 'https://github.com',
     target: '_blank',
     'show-image': 'false',
@@ -29,6 +31,7 @@ export default defineWidget({
     linkCardManualField(
       halfField(attrField('preset', '常用预设', 'select', undefined, linkCardPresetOptions)),
     ),
+    halfField(attrField('layout', '卡片版式', 'select', undefined, linkCardLayoutOptions)),
     halfField(attrField('appearance', '外观模式', 'select', undefined, appearanceOptions)),
     linkCardManualField(
       halfField(attrField('target', '打开方式', 'select', undefined, targetOptions)),
@@ -37,7 +40,7 @@ export default defineWidget({
     linkCardManualField(halfField(attrField('title', '标题', 'text', '留空时跟随预设'))),
     linkCardManualField(attrField('description', '说明', 'textarea', '留空时跟随预设')),
     {
-      ...attrField('href', '链接', 'text', 'https://example.com'),
+      ...attrField('href', '链接（支持站内 / 路径）', 'text', 'https://example.com 或 /archives/hello-halo'),
       metadata: { autoField: 'auto-metadata', buttonLabel: '读取网站信息' },
       metadataRole: 'url',
     },

@@ -7,5 +7,7 @@ import { parseProps } from "../mount/parseProps";
 export const tag = "xhhao-com-link-card";
 
 export function mount(element: HTMLElement) {
-  mountComponent(element, LinkCard, parseProps(element));
+  const props = parseProps(element, { booleans: ["showImage"] });
+  const inline = typeof props.layout === "string" && props.layout.trim().toLowerCase() === "popover";
+  return mountComponent(element, LinkCard, props, inline);
 }

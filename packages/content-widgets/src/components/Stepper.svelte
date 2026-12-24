@@ -12,7 +12,7 @@
     <li class="xhhao-com-stepper-item">
       <div class="xhhao-com-stepper-marker">{index + 1}</div>
       <div class="xhhao-com-stepper-content">
-        <div class="xhhao-com-stepper-title">{item.title}</div>
+        {#if item.title}<div class="xhhao-com-stepper-title">{item.title}</div>{/if}
         <div class="xhhao-com-stepper-body">{@html item.content}</div>
       </div>
     </li>

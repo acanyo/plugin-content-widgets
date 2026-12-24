@@ -2,6 +2,8 @@
 // Quote 引用
 // ========================================
 .xhhao-com-quote {
+  position: relative;
+  isolation: isolate;
   font-size: 1.2rem;
   line-height: 1.5;
   color: var(--xhhao-com-text-2);
@@ -25,6 +27,7 @@
     display: block;
     width: 1em;
     height: 1em;
+    margin: 0 !important;
     object-fit: contain;
   }
 
@@ -32,4 +35,8 @@
     opacity: 1;
     transform: translateY(-0.5rem);
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xhhao-com-quote .xhhao-com-quote-icon { transition: none; }
 }

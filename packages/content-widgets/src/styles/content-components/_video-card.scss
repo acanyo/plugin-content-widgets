@@ -1,0 +1,100 @@
+// ========================================
+// VideoCard 通用视频播放卡片
+// ========================================
+
+.xhhao-com-video-card {
+  margin: 1rem 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--xhhao-com-border);
+  border-radius: 0.875rem;
+  background: var(--xhhao-com-bg-card);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  .xhhao-com-video-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--xhhao-com-border);
+    background: var(--xhhao-com-bg-2);
+  }
+
+  .xhhao-com-video-card-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--xhhao-com-text-1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .xhhao-com-video-card-ext {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--xhhao-com-text-2) !important;
+    text-decoration: none !important;
+    flex-shrink: 0;
+
+    &:hover {
+      color: var(--xhhao-com-text-1) !important;
+    }
+  }
+
+  .xhhao-com-video-card-stage {
+    position: relative;
+    width: 100%;
+    background: #09090b;
+
+    &[data-ratio="16:9"] {
+      aspect-ratio: 16 / 9;
+    }
+    &[data-ratio="4:3"] {
+      aspect-ratio: 4 / 3;
+    }
+    &[data-ratio="21:9"] {
+      aspect-ratio: 21 / 9;
+    }
+  }
+
+  .xhhao-com-video-card-frame,
+  .xhhao-com-video-card-player {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    border: none;
+    margin: 0 !important;
+    background: #09090b;
+  }
+
+  .xhhao-com-video-card-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: var(--xhhao-com-bg-2);
+    color: var(--xhhao-com-text-3);
+    font-size: 0.84rem;
+    text-align: center;
+
+    svg {
+      width: 2rem;
+      height: 2rem;
+      opacity: 0.65;
+    }
+  }
+
+  .xhhao-com-video-card-caption {
+    margin: 0 !important;
+    padding: 0.65rem 1rem;
+    border-top: 1px solid var(--xhhao-com-border);
+    font-size: 0.8rem;
+    color: var(--xhhao-com-text-3);
+    text-align: center;
+  }
+}

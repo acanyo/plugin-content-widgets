@@ -1,9 +1,16 @@
 <script lang="ts">
+  import { safeCssSize } from "./contentWidgetRenderUtils";
+
+  const BVID_PATTERN = /\b(BV[0-9A-Za-z]+)\b/;
+  const AID_PATTERN = /(?:^|\/|\b)av(\d+)\b/i;
+  const PAGE_PARAM_PATTERN = /[?&]p=(\d+)/i;
+
   let {
     bvid = "",
     aid = "",
-    page = 1,
+    page,
     autoplay = false,
+    danmaku = false,
     title,
     width,
     height,
@@ -12,33 +19,92 @@
     aid?: string;
     page?: number;
     autoplay?: boolean;
+    danmaku?: boolean;
     title?: string;
     width?: string | number;
     height?: string | number;
   } = $props();
 
-  const videoId = $derived(bvid || (aid ? String(aid).replace(/^av/i, "") : ""));
+  const parsedSource = $derived.by(() => {
+    const rawBvid = typeof bvid === "string" ? bvid.trim() : "";
+    const rawAid = aid !== undefined && aid !== null ? String(aid).trim() : "";
+
+    let extractedBvid = "";
+    let extractedAid = "";
+    let extractedPage: number | undefined;
+
+    if (rawBvid) {
+      const bvidMatch = rawBvid.match(BVID_PATTERN);
+      if (bvidMatch) {
+        extractedBvid = bvidMatch[1];
+      } else {
+        const aidFromBvid = rawBvid.match(AID_PATTERN);
+        if (aidFromBvid) {
+          extractedAid = aidFromBvid[1];
+        }
+      }
+      const pageMatch = rawBvid.match(PAGE_PARAM_PATTERN);
+      if (pageMatch) {
+        extractedPage = Number(pageMatch[1]);
+      }
+    }
+
+    if (!extractedBvid && !extractedAid && rawAid) {
+      const bvidFromAid = rawAid.match(BVID_PATTERN);
+      if (bvidFromAid) {
+        extractedBvid = bvidFromAid[1];
+      } else {
+        const cleanedAid = rawAid.replace(/^av/i, "");
+        if (/^\d+$/.test(cleanedAid)) {
+          extractedAid = cleanedAid;
+        } else {
+          const aidMatch = rawAid.match(AID_PATTERN);
+          if (aidMatch) {
+            extractedAid = aidMatch[1];
+          }
+        }
+      }
+      if (extractedPage === undefined) {
+        const pageMatch = rawAid.match(PAGE_PARAM_PATTERN);
+        if (pageMatch) {
+          extractedPage = Number(pageMatch[1]);
+        }
+      }
+    }
+
+    return {
+      bvid: extractedBvid,
+      aid: extractedAid,
+      page: extractedPage,
+    };
+  });
+
+  const resolvedPage = $derived(
+    Math.max(1, Math.trunc(Number(page ?? parsedSource.page ?? 1)) || 1),
+  );
+  const resolvedWidth = $derived(safeCssSize(width));
+  const resolvedHeight = $derived(safeCssSize(height));
   const watchUrl = $derived(
-    bvid
-      ? `https://www.bilibili.com/video/${bvid}`
-      : videoId
-        ? `https://www.bilibili.com/video/av${videoId}`
+    parsedSource.bvid
+      ? `https://www.bilibili.com/video/${parsedSource.bvid}${resolvedPage > 1 ? `?p=${resolvedPage}` : ""}`
+      : parsedSource.aid
+        ? `https://www.bilibili.com/video/av${parsedSource.aid}${resolvedPage > 1 ? `?p=${resolvedPage}` : ""}`
         : "",
   );
   const embedSrc = $derived.by(() => {
-    if (!bvid && !videoId) {
+    if (!parsedSource.bvid && !parsedSource.aid) {
       return "";
     }
     const params = new URLSearchParams();
-    if (bvid) {
-      params.set("bvid", bvid);
+    if (parsedSource.bvid) {
+      params.set("bvid", parsedSource.bvid);
     } else {
-      params.set("aid", videoId);
+      params.set("aid", parsedSource.aid);
     }
-    params.set("page", String(page || 1));
+    params.set("page", String(resolvedPage));
     params.set("autoplay", autoplay ? "1" : "0");
     params.set("high_quality", "1");
-    params.set("danmaku", "0");
+    params.set("danmaku", danmaku ? "1" : "0");
     return `https://player.bilibili.com/player.html?${params.toString()}`;
   });
 </script>
@@ -62,10 +128,12 @@
     </div>
   {/if}
   {#if embedSrc}
-    <div class="xhhao-com-bilibili__body" style:width style:height>
+    <div class="xhhao-com-bilibili__body" style:width={resolvedWidth} style:height={resolvedHeight}>
       <iframe
         src={embedSrc}
         title={title || "哔哩哔哩视频"}
+        loading="lazy"
+        referrerpolicy="no-referrer"
         scrolling="no"
         frameborder="0"
         allowfullscreen

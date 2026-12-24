@@ -7,5 +7,5 @@ import { parseProps } from "../mount/parseProps";
 export const tag = "xhhao-com-pic";
 
 export function mount(element: HTMLElement) {
-  mountComponent(element, Pic, parseProps(element));
+  return mountComponent(element, Pic, parseProps(element));
 }

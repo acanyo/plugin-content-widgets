@@ -6,5 +6,5 @@ import { mountComponent } from "../mount/mountSvelte";
 export const tag = "xhhao-com-emoji-clock";
 
 export function mount(element: HTMLElement) {
-  mountComponent(element, EmojiClock, {}, true);
+  return mountComponent(element, EmojiClock, {}, true);
 }

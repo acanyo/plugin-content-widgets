@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { safeColor } from "./contentWidgetRenderUtils";
+
   type StatusType = "default" | "info" | "success" | "warning" | "error";
 
   const statusColors: Record<StatusType, string> = {
@@ -21,7 +23,7 @@
     color?: string;
   } = $props();
 
-  let statusColor = $derived(color || statusColors[type] || statusColors.default);
+  let statusColor = $derived(safeColor(color, statusColors[type] || statusColors.default));
 </script>
 
 <span class="xhhao-com-status" style:--xhhao-com-status-color={statusColor}>

@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { mountCustomElements } from '@xhhao/content-widgets'
 import '@xhhao/content-widgets/content-widgets.css'
-import { nextTick, onMounted, ref, watch } from 'vue'
-import { createWidgetHTML } from '@/editor/content-widget-html'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { createSanitizedPreviewFragment } from '@/editor/content-widget-html'
 import type { ContentWidgetNodeAttrs } from '@/editor/content-widget-types'
 
 const props = withDefaults(
@@ -18,27 +18,65 @@ const props = withDefaults(
 )
 
 const rootRef = ref<HTMLElement>()
+let cleanupMountedWidgets: (() => void) | undefined
+let disposed = false
+let renderVersion = 0
+let debounceTimer: ReturnType<typeof setTimeout> | undefined
+
+function unmountCurrentWidgets() {
+  cleanupMountedWidgets?.()
+  cleanupMountedWidgets = undefined
+}
 
 const renderWidget = async () => {
-  if (!rootRef.value) {
+  const version = ++renderVersion
+  unmountCurrentWidgets()
+
+  const root = rootRef.value
+  if (disposed || !root) {
     return
   }
 
-  rootRef.value.innerHTML = createWidgetHTML(props.widget)
+  root.replaceChildren(createSanitizedPreviewFragment(props.widget))
   await nextTick()
-  mountCustomElements(rootRef.value)
+
+  if (disposed || version !== renderVersion || !rootRef.value || rootRef.value !== root) {
+    return
+  }
+
+  cleanupMountedWidgets = mountCustomElements(root)
+}
+
+function scheduleRender() {
+  if (debounceTimer !== undefined) {
+    clearTimeout(debounceTimer)
+  }
+  debounceTimer = setTimeout(() => {
+    debounceTimer = undefined
+    void renderWidget()
+  }, 120)
 }
 
 watch(
   () => props.widget,
   () => {
-    renderWidget()
+    scheduleRender()
   },
   { deep: true, flush: 'post' },
 )
 
 onMounted(() => {
-  renderWidget()
+  void renderWidget()
+})
+
+onBeforeUnmount(() => {
+  disposed = true
+  renderVersion += 1
+  if (debounceTimer !== undefined) {
+    clearTimeout(debounceTimer)
+    debounceTimer = undefined
+  }
+  unmountCurrentWidgets()
 })
 </script>
 

@@ -1,13 +1,13 @@
 // ========================================
 // Folding 折叠
 // ========================================
-.xhhao-com-folding {
+details.xhhao-com-folding {
   margin: 1em 0;
+  padding: 0;
   border: 1px solid var(--xhhao-com-border);
   border-radius: 0.5em;
   background-color: var(--xhhao-com-bg-2);
   font-size: 0.9em;
-  transition: height 0.2s;
 
   &[open] {
     summary {
@@ -21,8 +21,19 @@
   summary {
     padding: 0.5em 0.8rem;
     color: var(--xhhao-com-text-2);
+    list-style: none;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: color 0.2s;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--xhhao-com-primary);
+      outline-offset: -2px;
+      border-radius: 0.5em;
+    }
 
     > p { display: inline; }
 

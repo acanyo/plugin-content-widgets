@@ -8,5 +8,8 @@ import { parseProps } from "../mount/parseProps";
 export const tag = "xhhao-com-folding";
 
 export function mount(element: HTMLElement) {
-  mountComponent(element, Folding, { ...parseProps(element), content: innerHtml(element) });
+  return mountComponent(element, Folding, {
+    ...parseProps(element, { booleans: ["open"] }),
+    content: innerHtml(element),
+  });
 }

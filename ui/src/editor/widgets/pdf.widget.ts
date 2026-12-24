@@ -1,4 +1,5 @@
 import { attrField, defineWidget } from './kit'
+import { halfField } from './appearance'
 
 export default defineWidget({
   id: 'pdf',
@@ -14,7 +15,7 @@ export default defineWidget({
       'application/pdf',
     ]),
     attrField('title', '标题', 'text', 'PDF 文档'),
-    attrField('width', '宽度', 'text', '100%'),
-    attrField('height', '高度', 'text', '500px'),
+    halfField(attrField('width', '宽度', 'text', '100%')),
+    halfField(attrField('height', '高度', 'text', '500px')),
   ],
 })

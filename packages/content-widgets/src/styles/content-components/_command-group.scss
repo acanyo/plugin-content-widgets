@@ -16,12 +16,17 @@
   }
 
   button {
+    appearance: none;
     display: inline-flex;
     gap: 0.35em;
     align-items: center;
+    margin: 0;
+    padding: 0;
     border: 0;
     background: none;
+    box-shadow: none;
     color: var(--xhhao-com-text-2);
+    font: inherit;
     cursor: pointer;
 
     &:hover { color: var(--xhhao-com-primary); }
@@ -29,20 +34,52 @@
 
   .xhhao-com-command-group-copy-icon,
   .xhhao-com-command-group-copy-icon svg {
+    display: block;
     width: 1em;
     height: 1em;
   }
 
-  .xhhao-com-command-group-body { display: grid; }
+  .xhhao-com-command-group-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-  .xhhao-com-command-line {
+  code.xhhao-com-command-line {
     display: flex;
+    align-items: center;
     gap: 0.8em;
+    min-width: 0;
+    margin: 0;
     padding: 0.55em 0.75em;
+    border: 0;
     border-top: 1px solid color-mix(in srgb, var(--xhhao-com-border) 55%, transparent);
+    border-radius: 0;
+    background: transparent;
+    color: var(--xhhao-com-text);
+    font-family: var(--xhhao-com-font-monospace);
+    font-size: 0.9em;
+    font-weight: 400;
+
+    &::before,
+    &::after {
+      content: none !important;
+    }
 
     &:first-child { border-top: 0; }
-    span { color: var(--xhhao-com-text-2); }
-    b { overflow-x: auto; font-weight: 600; white-space: nowrap; }
+    > span { flex-shrink: 0; color: var(--xhhao-com-text-2); }
+    > b { flex: 1; min-width: 0; overflow-x: auto; font-weight: 600; white-space: nowrap; }
+
+    .xhhao-com-command-line-copy {
+      flex-shrink: 0;
+      padding: 0.2em;
+      opacity: 0.55;
+      transition: opacity 0.15s, color 0.15s;
+
+      &:hover,
+      &:focus-visible {
+        opacity: 1;
+        color: var(--xhhao-com-primary);
+      }
+    }
   }
 }

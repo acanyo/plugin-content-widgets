@@ -70,7 +70,9 @@ export function applyLinkMetadata(
     delete next['show-image']
   }
 
-  setMetadataAttribute(next, autoField, 'true')
+  if (followsAutomaticPreset) {
+    setMetadataAttribute(next, autoField, 'true')
+  }
   return next
 }
 
@@ -98,7 +100,147 @@ function clearAutomaticPresetAttributes(attributes: Record<string, string>) {
 const LINK_METADATA_ENDPOINT =
   '/apis/console.api.content-widgets.xhhao.com/v1alpha1/link-metadata'
 
+function limitText(value: string, maxLength: number) {
+  const normalized = value.replace(/\s+/g, ' ').trim()
+  return normalized.length <= maxLength ? normalized : `${normalized.slice(0, maxLength - 1)}…`
+}
+
+function firstNonBlank(...values: Array<string | null | undefined>) {
+  for (const value of values) {
+    const trimmed = value?.trim()
+    if (trimmed) return trimmed
+  }
+  return ''
+}
+
+function resolveSameSiteUrl(rawUrl: string): { fetchUrl: string; storedUrl: string } | null {
+  if (typeof window === 'undefined' || !window.location?.origin || window.location.origin === 'null') {
+    return null
+  }
+
+  const trimmed = rawUrl.trim()
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    try {
+      const parsed = new URL(trimmed, window.location.origin)
+      if (parsed.origin !== window.location.origin) return null
+      return { fetchUrl: parsed.toString(), storedUrl: trimmed }
+    } catch {
+      return null
+    }
+  }
+
+  if (/^https?:\/\//i.test(trimmed)) {
+    try {
+      const parsed = new URL(trimmed)
+      if (parsed.origin === window.location.origin) {
+        return { fetchUrl: parsed.toString(), storedUrl: trimmed }
+      }
+    } catch {
+      return null
+    }
+  }
+
+  return null
+}
+
+function normalizeAssetUrl(raw: string | null | undefined, pageUrl: string): string {
+  const trimmed = raw?.trim() || ''
+  if (!trimmed) return ''
+  try {
+    const page = new URL(pageUrl)
+    const resolved = new URL(trimmed, page)
+    if (!['http:', 'https:'].includes(resolved.protocol)) return ''
+    if (resolved.origin === page.origin) {
+      return `${resolved.pathname}${resolved.search}${resolved.hash}`
+    }
+    return resolved.toString()
+  } catch {
+    return ''
+  }
+}
+
+export function parseSameSiteMetadataHtml(
+  html: string,
+  pageUrl: string,
+  storedUrl: string,
+): LinkMetadata {
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  const parsedPage = new URL(pageUrl)
+  const host = parsedPage.hostname.replace(/^www\./i, '')
+
+  const metaContent = (selector: string) =>
+    doc.querySelector(selector)?.getAttribute('content')?.trim() || ''
+
+  const siteName = firstNonBlank(metaContent('meta[property="og:site_name"]'), host)
+  const title = firstNonBlank(
+    metaContent('meta[property="og:title"]'),
+    metaContent('meta[name="twitter:title"]'),
+    doc.querySelector('article h1, main h1, h1')?.textContent,
+    doc.title,
+    siteName,
+  )
+  const description = firstNonBlank(
+    metaContent('meta[property="og:description"]'),
+    metaContent('meta[name="description"]'),
+    metaContent('meta[name="twitter:description"]'),
+    doc.querySelector('article p, main p')?.textContent,
+  )
+
+  const iconHref =
+    Array.from(doc.querySelectorAll('link[rel]'))
+      .find((el) => (el.getAttribute('rel') || '').toLowerCase().includes('icon'))
+      ?.getAttribute('href') || '/favicon.ico'
+  const iconUrl = normalizeAssetUrl(iconHref, pageUrl)
+
+  const rawImage = firstNonBlank(
+    metaContent('meta[property="og:image"]'),
+    metaContent('meta[name="twitter:image"]'),
+    doc.querySelector('article img[src], main img[src]')?.getAttribute('src'),
+  )
+  const imageUrl = normalizeAssetUrl(rawImage, pageUrl)
+
+  return {
+    url: storedUrl,
+    host,
+    platform: 'website',
+    siteName: limitText(siteName, 80),
+    title: limitText(title, 160),
+    description: limitText(description, 320),
+    iconUrl,
+    imageUrl,
+    source: 'page',
+  }
+}
+
+async function readSameSiteMetadata(
+  target: { fetchUrl: string; storedUrl: string },
+  signal?: AbortSignal,
+): Promise<LinkMetadata> {
+  const response = await fetch(target.fetchUrl, {
+    credentials: 'same-origin',
+    headers: { Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.1' },
+    signal,
+  })
+
+  if (!response.ok) {
+    throw new Error(`站内页面返回 HTTP ${response.status}。`)
+  }
+
+  const contentType = (response.headers.get('content-type') || '').toLowerCase()
+  if (contentType && !contentType.includes('text/html') && !contentType.includes('application/xhtml+xml')) {
+    throw new Error('目标站内地址不是可读取的网页。')
+  }
+
+  const html = await response.text()
+  return parseSameSiteMetadataHtml(html, response.url || target.fetchUrl, target.storedUrl)
+}
+
 export async function readLinkMetadata(url: string, signal?: AbortSignal): Promise<LinkMetadata> {
+  const sameSite = resolveSameSiteUrl(url)
+  if (sameSite) {
+    return readSameSiteMetadata(sameSite, signal)
+  }
+
   const response = await fetch(`${LINK_METADATA_ENDPOINT}?url=${encodeURIComponent(url)}`, {
     credentials: 'same-origin',
     headers: { Accept: 'application/json' },

@@ -1,17 +1,41 @@
 // ========================================
 // Pic 图片
 // ========================================
-.xhhao-com-pic {
+figure.xhhao-com-pic {
+  margin: 1em 0;
   text-align: center;
 
   img {
+    display: block;
     max-width: 100%;
     height: auto;
-    cursor: zoom-in;
+    margin: 0 auto !important;
+  }
+
+  .xhhao-com-pic-error,
+  .xhhao-com-pic-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    min-height: 6em;
+    padding: 1.25em;
+    border: 1px dashed var(--xhhao-com-border);
+    border-radius: 0.5em;
+    background-color: var(--xhhao-com-bg-2);
+    color: var(--xhhao-com-text-2);
+    font-size: 0.875em;
+
+    svg {
+      width: 1.75em;
+      height: 1.75em;
+      opacity: 0.7;
+    }
   }
 
   figcaption {
-    margin-top: -0.5em;
+    margin-top: 0.5em;
     font-size: 0.8em;
     text-align: center;
     color: var(--xhhao-com-text-2);

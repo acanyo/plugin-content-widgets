@@ -1,4 +1,5 @@
 import { attrField, defineWidget } from './kit'
+import { halfField } from './appearance'
 
 export default defineWidget({
   id: 'progress',
@@ -11,8 +12,9 @@ export default defineWidget({
   keywords: ['progress'],
   fields: [
     attrField('label', '标签', 'text', '进度'),
-    attrField('value', '当前值', 'text', '70'),
-    attrField('max', '最大值', 'text', '100'),
-    attrField('color', '颜色', 'text', '#3b82f6'),
+    halfField(attrField('value', '当前值', 'text', '70')),
+    halfField(attrField('max', '最大值', 'text', '100')),
+    halfField(attrField('color', '颜色', 'color', '#3b82f6')),
+    halfField({ ...attrField('show-percent', '显示百分比', 'checkbox'), defaultChecked: true }),
   ],
 })

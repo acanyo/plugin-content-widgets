@@ -8,5 +8,8 @@ import { parseProps } from "../mount/parseProps";
 export const tag = "xhhao-com-alert";
 
 export function mount(element: HTMLElement) {
-  mountComponent(element, Alert, { ...parseProps(element), content: innerHtml(element) });
+  return mountComponent(element, Alert, {
+    ...parseProps(element, { booleans: ["card", "gradient"] }),
+    content: innerHtml(element),
+  });
 }

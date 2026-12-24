@@ -8,5 +8,5 @@ import { parseProps } from "../mount/parseProps";
 export const tag = "xhhao-com-annotation";
 
 export function mount(element: HTMLElement) {
-  mountComponent(element, Annotation, { ...parseProps(element), content: innerHtml(element) }, true);
+  return mountComponent(element, Annotation, { ...parseProps(element), content: innerHtml(element) }, true);
 }

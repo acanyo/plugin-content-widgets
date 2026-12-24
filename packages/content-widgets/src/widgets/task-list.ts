@@ -1,15 +1,16 @@
 import "../styles/base.scss";
 import "../styles/content-components/_task-list.scss";
 import TaskList from "../components/TaskList.svelte";
-import { innerHtml } from "../mount/html";
+import { directSubItems, innerHtml } from "../mount/html";
 import { mountComponent } from "../mount/mountSvelte";
+import { parseBooleanAttr } from "../mount/parseProps";
 
 export const tag = "xhhao-com-task-list";
 
 export function mount(element: HTMLElement) {
-  const items = Array.from(element.querySelectorAll("xhhao-com-task")).map((item) => ({
-    checked: item.hasAttribute("checked"),
+  const items = directSubItems(element, "xhhao-com-task", tag).map((item) => ({
+    checked: parseBooleanAttr(item, "checked"),
     content: innerHtml(item),
   }));
-  mountComponent(element, TaskList, { items });
+  return mountComponent(element, TaskList, { items });
 }

@@ -43,7 +43,7 @@
   let rel = $derived(target === "_blank" ? "noopener noreferrer" : undefined);
   let colorPreset = $derived(getActionButtonPreset(preset));
   let resolvedAppearance = $derived(safeAppearance(appearance));
-  let customIcon = $derived(icon?.trim() || "");
+  let customIcon = $derived(typeof icon === "string" ? icon.trim() : "");
   let builtInIcon = $derived(contentWidgetIcons[iconName] || "");
   let showIcon = $derived(iconPosition !== "none" && Boolean(customIcon || builtInIcon));
 </script>

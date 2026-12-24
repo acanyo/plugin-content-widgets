@@ -1,4 +1,5 @@
 import { attrField, defineWidget } from './kit'
+import { halfField } from './appearance'
 
 export default defineWidget({
   id: 'key',
@@ -10,11 +11,11 @@ export default defineWidget({
   attributes: { cmd: 'true', code: 'K' },
   keywords: ['key', 'keyboard'],
   fields: [
-    attrField('text', '显示文本', 'text', '⌘K'),
-    attrField('cmd', 'Command', 'checkbox'),
-    attrField('shift', 'Shift', 'checkbox'),
-    attrField('alt', 'Alt', 'checkbox'),
-    attrField('ctrl', 'Ctrl', 'checkbox'),
-    attrField('code', '按键', 'text', 'K'),
+    halfField(attrField('text', '显示文本', 'text', '⌘K')),
+    halfField(attrField('code', '按键', 'text', 'K')),
+    halfField(attrField('cmd', 'Command', 'checkbox')),
+    halfField(attrField('shift', 'Shift', 'checkbox')),
+    halfField(attrField('alt', 'Alt', 'checkbox')),
+    halfField(attrField('ctrl', 'Ctrl', 'checkbox')),
   ],
 })

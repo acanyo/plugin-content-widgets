@@ -7,5 +7,5 @@ import { mountComponent } from "../mount/mountSvelte";
 export const tag = "xhhao-com-card-list";
 
 export function mount(element: HTMLElement) {
-  mountComponent(element, CardList, { content: innerHtml(element) });
+  return mountComponent(element, CardList, { content: innerHtml(element) });
 }

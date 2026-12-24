@@ -65,6 +65,7 @@
       display: block;
       width: 1em;
       height: 1em;
+      margin: 0 !important;
       object-fit: contain;
     }
   }
@@ -72,4 +73,8 @@
   .xhhao-com-alert-body {
     p:last-child { margin-bottom: 0.5em; }
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xhhao-com-alert { transition: none; }
 }

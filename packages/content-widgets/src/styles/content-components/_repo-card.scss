@@ -1,0 +1,144 @@
+// ========================================
+// RepoCard 开源项目卡片
+// ========================================
+
+.xhhao-com-repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 1rem 0;
+  padding: 1.05rem 1.2rem;
+  border: 1px solid var(--xhhao-com-border);
+  border-radius: 0.875rem;
+  background: var(--xhhao-com-bg-card);
+  color: var(--xhhao-com-text-1) !important;
+  text-decoration: none !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+
+  &:not(.is-static):hover {
+    border-color: var(--xhhao-com-text-3);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    transform: translateY(-1px);
+
+    .xhhao-com-repo-card-arrow {
+      transform: translate(2px, -2px);
+      color: var(--xhhao-com-text-1);
+    }
+  }
+
+  .xhhao-com-repo-card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .xhhao-com-repo-card-platform {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--xhhao-com-text-2);
+    flex-shrink: 0;
+
+    svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+  }
+
+  .xhhao-com-repo-card-slug {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.96rem;
+  }
+
+  .xhhao-com-repo-card-owner {
+    color: var(--xhhao-com-text-3);
+    font-weight: 400;
+  }
+
+  .xhhao-com-repo-card-name {
+    color: var(--xhhao-com-text-1);
+    font-weight: 600;
+  }
+
+  .xhhao-com-repo-card-version {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.48rem;
+    border-radius: 999px;
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    background: rgba(16, 185, 129, 0.1);
+    color: #059669;
+    font-size: 0.72rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .xhhao-com-repo-card-arrow {
+    margin-left: auto;
+    font-size: 0.9rem;
+    color: var(--xhhao-com-text-3);
+    transition: transform 0.16s ease, color 0.16s ease;
+  }
+
+  .xhhao-com-repo-card-desc {
+    margin: 0 !important;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--xhhao-com-text-2);
+  }
+
+  .xhhao-com-repo-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--xhhao-com-border);
+    font-size: 0.8rem;
+    color: var(--xhhao-com-text-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .xhhao-com-repo-card-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--xhhao-com-text-2);
+
+    svg {
+      width: 0.86rem;
+      height: 0.86rem;
+      color: var(--xhhao-com-text-3);
+    }
+  }
+
+  .xhhao-com-repo-card-lang-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  .xhhao-com-repo-card-source {
+    margin-left: auto;
+    font-size: 0.76rem;
+    color: var(--xhhao-com-text-3);
+  }
+}
+
+:where(.dark, [data-theme="dark"], [data-color-scheme="dark"]) .xhhao-com-repo-card {
+  .xhhao-com-repo-card-version {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.16);
+  }
+}

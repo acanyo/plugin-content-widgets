@@ -25,7 +25,7 @@ export type {
 } from "./components/linkCardPresets";
 
 export interface XhhaoComContentWidgetsApi {
-  mount: typeof mountCustomElements;
+  mount: (root?: ParentNode) => (() => void) | void;
 }
 
 declare global {

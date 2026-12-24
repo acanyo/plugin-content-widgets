@@ -9,12 +9,12 @@ export const tag = "xhhao-com-status";
 
 export function mount(element: HTMLElement) {
   const props = parseProps(element);
-  mountComponent(
+  return mountComponent(
     element,
     Status,
     {
       ...props,
-      value: props.value ? asString(props.value) : textContent(element),
+      value: props.value !== undefined ? asString(props.value, "") : textContent(element),
     },
     true,
   );

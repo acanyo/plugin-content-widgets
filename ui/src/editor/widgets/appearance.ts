@@ -67,3 +67,10 @@ export const linkCardPresetOptions = linkCardPresetDefinitions.map((preset) => (
   label: preset.label,
   value: preset.value,
 }))
+
+export const linkCardLayoutOptions = [
+  { label: '常规横版', value: 'regular' },
+  { label: '紧凑小卡', value: 'compact' },
+  { label: '竖版封面卡（Kettu）', value: 'vertical' },
+  { label: '行内悬浮预览（Kettu）', value: 'popover' },
+]

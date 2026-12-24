@@ -102,9 +102,27 @@ public class LinkMetadataEndpoint implements CustomEndpoint {
         );
         var host = fetched.uri().getHost().toLowerCase(Locale.ROOT);
         var platform = detectPlatform(host);
-        var oembed = readOembed(document);
         var specialized = "bilibili".equals(platform)
             ? readBilibiliMetadata(fetched.uri())
+            : JsonMetadata.empty();
+        var primaryTitle = firstNonBlank(
+            specialized.title(),
+            firstContent(document, "meta[property=og:title]", "content"),
+            firstContent(document, "meta[name=twitter:title]", "content")
+        );
+        var primaryDescription = firstNonBlank(
+            specialized.description(),
+            firstContent(document, "meta[property=og:description]", "content"),
+            firstContent(document, "meta[name=description]", "content"),
+            firstContent(document, "meta[name=twitter:description]", "content")
+        );
+        var primaryImage = firstNonBlank(
+            specialized.imageUrl(),
+            absolute(document, "meta[property=og:image]", "content"),
+            absolute(document, "meta[name=twitter:image]", "content")
+        );
+        var oembed = shouldFetchOembed(primaryTitle, primaryDescription, primaryImage)
+            ? readOembed(document)
             : JsonMetadata.empty();
         var siteName = firstNonBlank(
             specialized.siteName(),
@@ -116,19 +134,14 @@ public class LinkMetadataEndpoint implements CustomEndpoint {
             siteName = platformLabel(platform, host);
         }
         var title = firstNonBlank(
-            specialized.title(),
-            firstContent(document, "meta[property=og:title]", "content"),
-            firstContent(document, "meta[name=twitter:title]", "content"),
+            primaryTitle,
             oembed.title(),
             jsonLdValue(document, "headline", "name"),
             document.title(),
             siteName
         );
         var description = firstNonBlank(
-            specialized.description(),
-            firstContent(document, "meta[property=og:description]", "content"),
-            firstContent(document, "meta[name=description]", "content"),
-            firstContent(document, "meta[name=twitter:description]", "content"),
+            primaryDescription,
             oembed.description(),
             jsonLdValue(document, "description", "abstract")
         );
@@ -137,9 +150,7 @@ public class LinkMetadataEndpoint implements CustomEndpoint {
             findIcon(document, fetched.uri())
         );
         var imageUrl = firstPublicHttpUrl(
-            specialized.imageUrl(),
-            absolute(document, "meta[property=og:image]", "content"),
-            absolute(document, "meta[name=twitter:image]", "content"),
+            primaryImage,
             oembed.imageUrl(),
             resolveUrl(fetched.uri(), jsonLdValue(document, "image", "thumbnailUrl"))
         );
@@ -191,6 +202,10 @@ public class LinkMetadataEndpoint implements CustomEndpoint {
         } catch (Exception ignored) {
             return JsonMetadata.empty();
         }
+    }
+
+    static boolean shouldFetchOembed(String title, String description, String image) {
+        return title.isBlank() || description.isBlank() || image.isBlank();
     }
 
     private JsonMetadata readOembed(Document document) {

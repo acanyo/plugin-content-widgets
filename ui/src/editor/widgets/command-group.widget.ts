@@ -25,7 +25,7 @@ export default defineWidget({
       },
       itemFields: [
         listItemAttrField('prompt', '提示符', 'text', '$'),
-        listItemContentField('命令', 'pnpm install'),
+        listItemContentField('命令', 'pnpm install', true),
       ],
     }),
   ],

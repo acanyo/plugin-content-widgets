@@ -10,7 +10,7 @@ export const tag = "xhhao-com-split";
 export function mount(element: HTMLElement) {
   const props = parseProps(element);
   const items = Array.from(element.children).map((child) => innerHtml(child));
-  mountComponent(element, Split, {
+  return mountComponent(element, Split, {
     cols: typeof props.cols === "boolean" ? undefined : props.cols,
     gap: typeof props.gap === "string" ? props.gap : undefined,
     items,

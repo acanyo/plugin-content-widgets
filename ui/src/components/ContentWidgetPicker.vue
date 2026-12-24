@@ -22,6 +22,7 @@ const emit = defineEmits<{
 }>()
 
 const keyword = ref('')
+const searchInputRef = ref<HTMLInputElement | null>(null)
 const activeCategory = ref('全部')
 const favoriteIds = ref(loadContentWidgetFavorites())
 const favoriteCategory = '我的收藏'
@@ -56,7 +57,11 @@ const filteredWidgets = computed(() => {
   })
 })
 
-const previewWidget = (widget: ContentWidgetDefinition) => definitionToNodeAttrs(widget)
+const previewWidgetMap = new Map(
+  contentWidgetDefinitions.map((item) => [item.id, definitionToNodeAttrs(item)]),
+)
+const previewWidget = (widget: ContentWidgetDefinition) =>
+  previewWidgetMap.get(widget.id) ?? definitionToNodeAttrs(widget)
 const emptyMessage = computed(() =>
   activeCategory.value === favoriteCategory && !keyword.value.trim()
     ? '还没有收藏组件，点击组件卡片上的星标即可收藏'
@@ -78,8 +83,22 @@ function handleStorage(event: StorageEvent) {
   }
 }
 
-onMounted(() => window.addEventListener('storage', handleStorage))
-onBeforeUnmount(() => window.removeEventListener('storage', handleStorage))
+function handleKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    emit('close')
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('storage', handleStorage)
+  window.addEventListener('keydown', handleKeydown)
+  searchInputRef.value?.focus()
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('storage', handleStorage)
+  window.removeEventListener('keydown', handleKeydown)
+})
 </script>
 
 <template>
@@ -122,7 +141,7 @@ onBeforeUnmount(() => window.removeEventListener('storage', handleStorage))
         <main class="content-widget-picker__main">
           <label class="content-widget-picker__search">
             <IconSearch />
-            <input v-model="keyword" placeholder="搜索组件" type="search" autofocus />
+            <input ref="searchInputRef" v-model="keyword" placeholder="搜索组件" type="search" />
           </label>
 
           <div class="content-widget-picker__grid">

@@ -66,6 +66,7 @@
       display: block;
       width: 1.15em;
       height: 1.15em;
+      margin: 0 !important;
       object-fit: contain;
     }
   }
@@ -120,6 +121,25 @@
       code {
         padding: 0;
         background: transparent;
+      }
+    }
+
+    table {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      overflow-x: auto;
+      border-collapse: collapse;
+
+      th,
+      td {
+        padding: 0.45em 0.7em;
+        border: 1px solid color-mix(in srgb, var(--xhhao-com-admonition-accent) 26%, transparent);
+        text-align: left;
+      }
+
+      th {
+        background: color-mix(in srgb, var(--xhhao-com-admonition-accent) 10%, transparent);
       }
     }
 
